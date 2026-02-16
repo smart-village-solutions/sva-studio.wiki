@@ -1,1 +1,8 @@
----
+- [Home](Home)
+- [Architektur (arc42)](README)
+- [ADR 000 template](ADR-000-template)
+- [Monorepo](monorepo)
+- [Routing](routing)
+- [Routing Architecture](routing-architecture)
+- [Logging Architecture](logging-architecture)
+- [Testing/Coverage](testing-coverage)

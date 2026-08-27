@@ -1,0 +1,388 @@
+> Automatisch aus [`docs/development/runbook-sva-mainserver.md`](https://github.com/smart-village-solutions/sva-studio/blob/main/docs/development/runbook-sva-mainserver.md) veröffentlicht. Änderungen bitte im Repository vornehmen.
+
+# Runbook SVA Mainserver
+
+## Zweck
+
+Dieses Runbook beschreibt Betrieb, Fehlerdiagnose und Notfallmaßnahmen für die serverseitige SVA-Mainserver-Integration in Studio.
+
+## Betriebsgrenzen
+
+- Studio greift ausschließlich serverseitig auf den Mainserver zu.
+- Credentials liegen pro Benutzer in Keycloak-Attributen.
+- Instanzgebundene Endpunkte liegen in `iam.instance_integrations`.
+- Der Kill-Switch pro Instanz ist das Feld `enabled` in `iam.instance_integrations`.
+
+## Fehlercodes
+
+| Fehlercode                      | Bedeutung                                                       | Typische Ursache                                        | Sofortmaßnahme                                  |
+| ------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------- | ----------------------------------------------- |
+| `config_not_found`              | Keine Mainserver-Konfiguration zur Instanz gefunden             | fehlender Datensatz in `iam.instance_integrations`      | Datensatz prüfen/anlegen                        |
+| `integration_disabled`          | Integration ist betriebsseitig deaktiviert                      | `enabled = false`                                       | nur nach Freigabe wieder aktivieren             |
+| `invalid_config`                | Upstream-URL verletzt das erlaubte Schema                       | `http` auf externen Hosts, URL mit Credentials/Fragment | URL korrigieren, erneute Diagnostik             |
+| `database_unavailable`          | Instanzkonfiguration konnte nicht aus der IAM-DB geladen werden | Postgres nicht erreichbar, Connection-Fehler            | Postgres/Netzwerk prüfen, Logs korrelieren      |
+| `identity_provider_unavailable` | Keycloak-Attribute konnten nicht gelesen werden                 | Keycloak-Ausfall, Rechteproblem, Admin-API-Störung      | Keycloak/API-Fehler prüfen                      |
+| `missing_credentials`           | API-Key/Secret fehlen für den Benutzer                          | leere oder unvollständige Keycloak-Attribute            | Credentials für den Benutzer neu setzen         |
+| `token_request_failed`          | OAuth2-Tokenabruf schlug mit Nicht-Auth-Status fehl             | 5xx/4xx vom OAuth-Endpunkt                              | Upstream-Status und Retry-Logs prüfen           |
+| `unauthorized`                  | Upstream lehnt Credentials/Token ab                             | falscher API-Key/Secret, ungültiges Token               | Credentials rotieren und Benutzer testen        |
+| `forbidden`                     | Lokale oder Upstream-Berechtigung fehlt                         | fehlende Studio-Rolle oder Mainserver-Rechte            | lokale Rollen und Mainserver-Rechte prüfen      |
+| `network_error`                 | Netzwerk- oder Timeout-Fehler                                   | DNS/Netzwerk/Timeout/503 trotz Retry                    | Upstream-Erreichbarkeit und Timeout-Logs prüfen |
+| `graphql_error`                 | GraphQL antwortet mit fachlichem Fehlerarray                    | Schema-/Resolver-Fehler upstream                        | Response-Details und Snapshot-Drift prüfen      |
+| `invalid_response`              | OAuth2- oder GraphQL-Body verletzt den erwarteten Contract      | HTML statt JSON, unvollständige Antwort, Schema-Drift   | Upstream-Response und Snapshot prüfen           |
+
+## Host-geführte Inhaltsübersicht
+
+Die Admin-Route `/admin/content` lädt Mainserver-Inhalte nicht mehr browserseitig über getrennte Listen-Scans. Führender Vertrag ist `GET /api/v1/iam/contents`; der Host liest dafür ausschließlich aus der persistierten Content-Listenprojektion `iam.content_list_projection`.
+
+Betriebsrelevante Regeln:
+
+- Browser-seitige Vollscans über `/api/v1/mainserver/news`, `/api/v1/mainserver/events` oder `/api/v1/mainserver/poi` sind für die Übersicht kein Sollzustand mehr.
+- Das Listen-Read-Model liegt in `iam.content_list_projection`; der Mainserver-Sync- und Fehlerstatus pro Typ und Instanz liegt in `iam.content_list_projection_sync_state`.
+- Lokale IAM-Inhalte bleiben triggerbasiert sofort in der Projektion sichtbar.
+- Mainserver-Typen (`news.article`, `events.event-record`, `poi.point-of-interest`) werden serverseitig im Hintergrund synchronisiert; der Listenrequest selbst stößt keinen synchronen Full-Refresh mehr an.
+- Ein Mainserver-Typ gilt aktuell für fünf Minuten als frisch. Ist der Snapshot älter, markiert der Host die Liste als veraltet und startet dedupliziert einen Hintergrund-Sync.
+- Existiert bereits ein letzter erfolgreicher Snapshot, bleibt dieser auch bei Sync-Fehlern lesbar. `GET /api/v1/iam/contents` liefert dann den letzten Stand plus Diagnosemetadaten statt eines blockierenden Ladepfads.
+- Existiert für einen angefragten Mainserver-Typ noch nie ein erfolgreicher Snapshot, antwortet `GET /api/v1/iam/contents` weiterhin mit einem regulären Listenfehler.
+- Der Listenresponse enthält projektionsbezogene Metadaten wie `lastSucceededAt`, `lastStartedAt`, `lastFailedAt`, `lastErrorCode`, `isStale` und `isSyncRunning`.
+- Die Übersicht kann einen manuellen Refresh über `POST /api/v1/iam/contents/refresh` auslösen. Dieser Endpunkt startet oder dedupliziert einen serverseitigen Sync; er umgeht keinen Browser- oder HTTP-Cache.
+- Die Listen-Pagination der Übersicht ist serverseitig führend. Große Bestände müssen sich daher zuerst über die Antwortzeiten von `/api/v1/iam/contents` und erst danach über einzelne Mainserver-Adapter diagnostizieren lassen.
+- Die Detail- und Mutationspfade der Fachplugins bleiben unverändert auf den jeweiligen Host-Fassaden unter `/api/v1/mainserver/*`.
+- Nach erfolgreichen hostgeführten Mainserver-Mutationen für News, Events und POI stößt der Host direkt einen typbezogenen Projektions-Refresh an, damit ein anschließender Refetch auf `/admin/content` den neuen Stand sieht.
+- Bei `org_or_personal` verwenden implizite Listen- und Hintergrund-Reads persönliche Credentials; `org_only` verwendet organisatorische Credentials. Explizite Mutation-Refreshes liegen in getrennten `user`-/`organization`-Scopes und werden von einem Full-Refresh des automatischen Scopes nicht gelöscht.
+- V2-Updates und -Deletes benötigen die vom Detail-Read gelieferte Kontextbindung. Fehlt sie, lädt der aktuelle Client das Detail einmal vor; bleibt die Bindung aus, wird die Mutation vor dem Provider-Write abgebrochen.
+- Die Übersicht zeigt pro Datensatz die technische ID sowie vorhandene Erstellungs- und Veröffentlichungszeitpunkte. Fehlende Veröffentlichungszeitpunkte werden ausdrücklich als nicht gesetzt dargestellt.
+- Ein Status-Badge ist nur mit Schreibrecht und für fachlich unterstützte Übergänge interaktiv. News, Veranstaltungen, Orte und generische Inhalte verwenden `Entwurf` und `Veröffentlicht`; Umfragen unterstützen zusätzlich `Archiviert`. Die Änderung läuft über die jeweilige Host-Fassade des Fachplugins und anschließend über einen Refetch der Projektion.
+- Unsichtbare News, Veranstaltungen und generische Inhalte sowie inaktive Orte werden sowohl im Projektions- als auch im Legacy-Listenadapter als `Entwurf` abgebildet. Der technische Mainserver-Default `published` darf diese Sichtbarkeitsinformation nicht überschreiben.
+
+### Schnelldiagnose für `/admin/content`
+
+1. Im Browser-Netzwerk prüfen, dass die Übersicht `GET /api/v1/iam/contents` verwendet und keine direkte Listenserie über `mainserver/news`, `mainserver/events` oder `mainserver/poi` startet.
+2. Bei erfolgreicher Listenantwort die Response-Metadaten `mainserverSyncStates`, `hasStaleMainserverContent` und `hasRunningMainserverSync` prüfen.
+3. Bei Listenfehlern zuerst den Host-Response von `/api/v1/iam/contents` prüfen und unterscheiden, ob kein Snapshot vorliegt oder ein harter Host-/DB-Fehler vorliegt.
+4. Erst bei bestätigtem Mainserver-Anteil die zugehörigen Adapterpfade und ihre Fehlercodes (`database_unavailable`, `network_error`, `graphql_error`, `invalid_response`) korrelieren.
+5. Bei gemischten Listen (`visibleType` enthält lokale und Mainserver-Typen) die lokale IAM-Antwort nicht separat als alternative Listenquelle interpretieren; führend bleibt die aggregierte Host-Antwort.
+6. Bei manuell ausgelöstem Refresh zusätzlich den Statusvertrag von `POST /api/v1/iam/contents/refresh` prüfen: `accepted`, `already_running`, `completed` oder `failed`.
+
+## News-Operationen
+
+Das News-Plugin nutzt produktiv keine lokalen IAM-Content-Datensätze mehr. Der Browser ruft ausschließlich die hostgeführte Fassade unter `/api/v1/mainserver/news` und `/api/v1/mainserver/news/$newsId` auf; die App prüft Session, Instanzkontext, lokale Content-Primitive und Mainserver-Credentials, bevor ein Upstream-Call erfolgt.
+
+| Studio-Methode                           | Lokale Primitive                                  | Mainserver-Operation                        | Hinweis                                                                                                                                                                                                                      |
+| ---------------------------------------- | ------------------------------------------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/v1/mainserver/news`            | `content.read`                                    | `newsItems`                                 | Nur sichtbare Mainserver-News werden als veröffentlichte Plugin-Items abgebildet.                                                                                                                                            |
+| `GET /api/v1/mainserver/news/$newsId`    | `content.read`                                    | `newsItem(id)`                              | `not_found` wird als stabiler Fehlercode an die Plugin-Fassade zurückgegeben.                                                                                                                                                |
+| `POST /api/v1/mainserver/news`           | `content.create`                                  | `createNewsItem`                            | `publishedAt` ist verpflichtend; `contentBlocks` sind das führende Inhaltsmodell; `pushNotification` ist nur beim Erstellen erlaubt; `payload.wasteLocationKeys` schränkt ausschließlich die Push-Zustellung ein.            |
+| `PATCH /api/v1/mainserver/news/$newsId`  | `content.updateMetadata`, `content.updatePayload` | `createNewsItem(id, forceCreate: false)`    | Updates führen das vorhandene `payload` verlustfrei mit; nach bestätigter Push-Zustellung zeigt der Studio-Editor die gespeicherten Zielorte schreibgeschützt, damit das Payload die historische Empfängergruppe beschreibt. |
+| `DELETE /api/v1/mainserver/news/$newsId` | `content.delete`                                  | `destroyRecord(id, recordType: "NewsItem")` | Fachlich ein harter Löschpfad; kein lokaler Soft-Delete und kein Dual-Write.                                                                                                                                                 |
+
+## Kategorien
+
+Die Kategorien-Fassade ist kein News-spezifischer Spezialfall mehr. Der Host schützt `/api/v1/mainserver/categories` über die eigenständige Instanz-Permission `categories.read`, damit sowohl die Kategorienseite als auch Facheditoren dieselbe fachliche Freigabe verwenden.
+
+| Studio-Methode                      | Lokale Primitive  | Mainserver-Operation | Hinweis                                                                                                                                                          |
+| ----------------------------------- | ----------------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/v1/mainserver/categories` | `categories.read` | `categories`         | Liefert die aktuell hostseitig validierte flache Kategorienliste mit optionalem `parent`-Kontext für die read-only Kategorienseite und für Editor-Auswahllisten. |
+
+Die Content-Editoren für Veranstaltungen, News, POIs und generische Inhalte verwenden diese Liste als
+abschließenden Auswahlkatalog. Redakteurinnen und Redakteure können eine oder mehrere vorhandene Kategorien
+durchsuchen, auswählen und wieder entfernen, aber keine Freitext-Kategorie anlegen. Bereits gespeicherte
+Kategorien, die der Mainserver nicht mehr liefert, bleiben beim Bearbeiten sichtbar und entfernbar, damit ein
+anderweitiger Speichervorgang keine Daten unbemerkt löscht; neu auswählen lassen sie sich nicht.
+
+Lokale Altinhalte mit `contentType = news.article` oder dem Legacy-Typ `news` werden nicht migriert und nicht mehr produktiv angezeigt. Falls solche Datensätze noch in der IAM-Content-Tabelle vorhanden sind, dienen sie nur noch als Altquelle für manuelle Analyse oder einen späteren operatorgeführten Export.
+
+Das News-`payload` ist kein zweites Inhaltsmodell: redaktionelle Inhalte werden weiterhin über dedizierte Mainserver-Felder und `contentBlocks` geschrieben. Für technische Metadaten wird es jedoch verlustfrei durchgereicht. Der News-Editor ersetzt ausschließlich `wasteLocationKeys` oder entfernt diesen Schlüssel bei globaler Zustellung; unbekannte Payload-Felder bleiben erhalten. Ein Zielschlüssel besteht aus `{ street, zip, city }`, wobei `street` bei konkreten Adressen die Hausnummer enthält. Fehlen bei alten News `contentBlocks`, leitet der Adapter aus vorhandenen Payload-Werten keinen neuen redaktionellen Textbestand ab.
+
+Rollback erfolgt über den Mainserver-Kill-Switch `iam.instance_integrations.enabled = false`. Das Plugin zeigt dann Mainserver-Fehler an, lokale IAM-News werden bewusst nicht als Fallback reaktiviert.
+
+## Events- und POI-Operationen
+
+Events und POI folgen demselben Boundary-Muster wie News: Browser-Plugins sprechen nur hostgeführte Fassaden, während Session, `instanceId`, lokale Content-Primitive, Mainserver-Credentials, Error-Mapping und Logging serverseitig bleiben.
+
+| Studio-Methode                              | Lokale Primitive                                  | Mainserver-Operation                               | Hinweis                                                                                                                                                                                                         |
+| ------------------------------------------- | ------------------------------------------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/v1/mainserver/events`             | `content.read`                                    | `eventRecords`                                     | Liefert veröffentlichte Event-Items mit Mainserver-Feldern für Titel, Beschreibung, Termine, Kategorie, Adresse, Kontakte, URLs, Medien, Veranstalter, Preise, Barrierefreiheit, Tags und optionalen POI-Bezug. |
+| `GET /api/v1/mainserver/events/$eventId`    | `content.read`                                    | `eventRecord(id)`                                  | Fehlende Events werden als stabiler Fehlercode an das Plugin zurückgegeben.                                                                                                                                     |
+| `POST /api/v1/mainserver/events`            | `content.create`                                  | `createEventRecord`                                | Neue Events werden nicht parallel als lokale IAM-Contents geschrieben.                                                                                                                                          |
+| `PATCH /api/v1/mainserver/events/$eventId`  | `content.updateMetadata`, `content.updatePayload` | `createEventRecord(id, forceCreate: false)`        | Update nutzt die bestätigte Upsert-Semantik; Wiederholungen bleiben auf Snapshot-Felder wie `repeat`, `repeatDuration` und `recurring*` begrenzt.                                                               |
+| `DELETE /api/v1/mainserver/events/$eventId` | `content.delete`                                  | `destroyRecord(id, recordType: "EventRecord")`     | Phase 1 nutzt einen harten Löschpfad. Falls Staging diesen Record-Type widerlegt, wird nur dieser Pfad auf `changeVisibility(false)` umgestellt.                                                                |
+| `GET /api/v1/mainserver/poi`                | `content.read`                                    | `pointsOfInterest`                                 | Dient der POI-Liste und der POI-Auswahl im Event-Editor.                                                                                                                                                        |
+| `GET /api/v1/mainserver/poi/$poiId`         | `content.read`                                    | `pointOfInterest(id)`                              | Liefert POI-Felder für Name, Beschreibungen, Aktivstatus, Kategorie, Adresse, Kontakt, Öffnungszeiten, Betreiber, URLs, Medien, Preise, Zertifikate, Barrierefreiheit, Tags und `payload`.                      |
+| `POST /api/v1/mainserver/poi`               | `content.create`                                  | `createPointOfInterest`                            | Keine Media-Uploads; Medien werden nur als URL-/Referenzmodell übertragen.                                                                                                                                      |
+| `PATCH /api/v1/mainserver/poi/$poiId`       | `content.updateMetadata`, `content.updatePayload` | `createPointOfInterest(id, forceCreate: false)`    | `active` und Mainserver-Sichtbarkeit bleiben getrennte Fachfelder.                                                                                                                                              |
+| `DELETE /api/v1/mainserver/poi/$poiId`      | `content.delete`                                  | `destroyRecord(id, recordType: "PointOfInterest")` | Phase 1 nutzt einen harten Löschpfad.                                                                                                                                                                           |
+
+Der Event-Editor importiert das POI-Plugin nicht direkt. Die Auswahl nutzt ausschließlich `/api/v1/mainserver/poi`; dadurch bleiben Rechteprüfung, Downstream-Credentials und Fehlerklassifikation im Host.
+
+Rollback erfolgt wie bei News über `iam.instance_integrations.enabled = false`. Events und POI fallen dann nicht auf lokale IAM-Contents zurück.
+
+## Survey-Operationen
+
+Surveys folgen demselben Boundary-Muster wie News, Events und POI. Das Plugin erzeugt Exportdateien aus den JSON-Ergebnissen im Studio; der Mainserver liefert dafür den hostgeführten Survey-Vertrag.
+
+| Studio-Methode                                | Lokale Primitive | Mainserver-Operation                                                           | Hinweis                                                                                                                                                      |
+| --------------------------------------------- | ---------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `GET /api/v1/mainserver/surveys`              | `surveys.read`   | `surveys`                                                                      | Liefert die Mainserver-gestützte Survey-Liste für Inhaltsliste und Editor-Einstiege.                                                                         |
+| `GET /api/v1/mainserver/surveys/$surveyId`    | `surveys.read`   | `survey(id)`                                                                   | Liefert den Survey-Detailvertrag für den Editor; Ergebnisdaten werden nur zusätzlich geladen, wenn `surveys.moderate` oder `surveys.export` freigegeben ist. |
+| `POST /api/v1/mainserver/surveys`             | `surveys.create` | `createOrUpdateSurvey`                                                         | Der Host mappt das vereinfachte Studio-Zielmodell auf den Mainserver-Vertrag.                                                                                |
+| `PATCH /api/v1/mainserver/surveys/$surveyId`  | `surveys.update` | `createOrUpdateSurvey(id)`                                                     | Updates bleiben hostgeführt und verwenden keinen Plugin-eigenen GraphQL-Pfad.                                                                                |
+| `DELETE /api/v1/mainserver/surveys/$surveyId` | `surveys.delete` | `destroyRecord(id, recordType: "Survey")` oder Survey-spezifischer Delete-Pfad | Der konkrete Mainserver-Löschpfad bleibt im typed Adapter gekapselt.                                                                                         |
+
+`GET /api/v1/mainserver/mutation-capabilities` liefert authentifizierten Studio-Clients die
+effektiv aktivierten fully-qualified Mutations-Actions. Die Survey-Liste und der Survey-Editor
+schalten Update, Statuswechsel und Delete nur frei, wenn die jeweilige Action in dieser Antwort
+enthalten ist. Bei Ladefehlern bleibt die Oberfläche für diese unbestätigten Mutationen
+fail-closed; `surveys.create` bleibt davon unabhängig.
+
+Fachliche Regeln des Studio-Vertrags:
+
+- Statusmodell nur `DRAFT`, `ACTIVE`, `ARCHIVED`
+- zeitliche Wirkung über `startAt` und `endAt`
+- keine redaktionelle Option `allowsMultipleSubmissionsPerDevice`
+- Freitext-Freigabe und Freitext-Löschung sind getrennt von allgemeinem Bearbeiten absicherbar
+- Export mit und ohne Freitexte ist Studio-Funktionalitaet auf Basis des Ergebnis-JSON
+
+Rollback erfolgt wie bei den anderen Mainserver-Content-Typen über `iam.instance_integrations.enabled = false`. Surveys fallen nicht auf einen pluginseitigen Direkt- oder lokalen Fallback zurück.
+
+## Credential-Rotation
+
+1. Betroffenen Benutzer in Keycloak identifizieren.
+2. Attribute `mainserverUserApplicationId` und `mainserverUserApplicationSecret` neu setzen.
+3. Falls der Benutzer noch nicht migriert wurde, werden `sva_mainserver_api_key` und `sva_mainserver_api_secret` zur Laufzeit weiterhin als Fallback gelesen; neue Schreibvorgänge sollen aber nur noch die kanonischen Attribute verwenden.
+4. Anschließend die Mainserver-Diagnostik aus Studio erneut ausführen.
+5. Falls weiterhin `unauthorized` oder `forbidden` auftritt, lokale Studio-Rollen und Mainserver-Rechte gegentesten.
+6. Alte Credentials nach erfolgreicher Validierung endgültig invalidieren.
+
+## Notfallabschaltung
+
+### Pro Instanz
+
+```sql
+UPDATE iam.instance_integrations
+SET enabled = false,
+    updated_at = NOW()
+WHERE instance_id = 'de-musterhausen'
+  AND provider_key = 'sva_mainserver';
+```
+
+### Prüfung nach Abschaltung
+
+- Diagnostik muss `integration_disabled` liefern.
+- Logs müssen den Deny-/Fehlerpfad mit `workspace_id` der Instanz zeigen.
+- Keine weiteren erfolgreichen OAuth2-/GraphQL-Hops für die Instanz sollten auftreten.
+
+## Export der Instanzkonfiguration
+
+### CSV-Export
+
+```sql
+COPY (
+  SELECT
+    instance_id,
+    provider_key,
+    graphql_base_url,
+    oauth_token_url,
+    enabled,
+    last_verified_at,
+    last_verified_status,
+    updated_at
+  FROM iam.instance_integrations
+  WHERE provider_key = 'sva_mainserver'
+  ORDER BY instance_id
+) TO STDOUT WITH CSV HEADER;
+```
+
+### JSON-Extrakt
+
+```sql
+SELECT json_agg(row_to_json(t))
+FROM (
+  SELECT
+    instance_id,
+    provider_key,
+    graphql_base_url,
+    oauth_token_url,
+    enabled,
+    last_verified_at,
+    last_verified_status,
+    updated_at
+  FROM iam.instance_integrations
+  WHERE provider_key = 'sva_mainserver'
+  ORDER BY instance_id
+) AS t;
+```
+
+## LogQL-Abfragen
+
+### Fehlpfade der Mainserver-Integration
+
+```logql
+{component=~"sva-mainserver|sva-mainserver-config|data-instance-integrations|sva-mainserver-route"}
+| json
+| error_code!=""
+```
+
+### Cache-Hit/Miss-Verhalten
+
+```logql
+{component=~"sva-mainserver|data-instance-integrations"}
+| json
+| cache=~"hit|miss|hit_or_store|custom_hit_or_store|custom_miss"
+```
+
+### Zugriffsverweigerungen in der App-Grenze
+
+```logql
+{component="sva-mainserver-route"}
+| json
+| decision="deny"
+```
+
+## Schema-Snapshot und Drift
+
+- Der Snapshot unter `packages/sva-mainserver/src/generated/schema.snapshot.json` enthält ein vollständiges JSON-Introspection-Ergebnis.
+- Der CI-Workflow `SVA Mainserver Schema Diff` (`.github/workflows/sva-mainserver-schema-diff.yml`) vergleicht Snapshot und Staging per `graphql-inspector diff`.
+- Der Workflow ist blockierend und veröffentlicht zusätzlich ein Drift-Artefakt (`sva-mainserver-schema-diff-*`).
+- Für die Ausführung in GitHub Actions müssen folgende Repository-Secrets gesetzt sein:
+  - `SVA_MAINSERVER_SCHEMA_GRAPHQL_URL`
+  - `SVA_MAINSERVER_SCHEMA_OAUTH_TOKEN_URL`
+  - `SVA_MAINSERVER_SCHEMA_CLIENT_ID`
+  - `SVA_MAINSERVER_SCHEMA_CLIENT_SECRET`
+- Lokaler Lauf ist möglich über:
+
+```bash
+pnpm schema-diff:sva-mainserver
+```
+
+Für lokale Läufe müssen `SVA_MAINSERVER_SCHEMA_GRAPHQL_URL`, `SVA_MAINSERVER_SCHEMA_OAUTH_TOKEN_URL`, `SVA_MAINSERVER_SCHEMA_CLIENT_ID` und `SVA_MAINSERVER_SCHEMA_CLIENT_SECRET` gesetzt sein. Fehlen diese Variablen, ist die lokale Schema-Diff-Prüfung nicht aussagekräftig und muss in CI oder Staging nachgeholt werden.
+
+## Migration-Runtime-Diagnose
+
+Fehlgeschlagene Swarm-Migrationsjobs liefern jetzt Diagnosematerial im Fehlertext:
+
+- `containerLogs`: zuerst per Portainer Docker API vom fehlgeschlagenen Task-Container gelesen.
+- Service-Log-Fallback: wenn der Container-Log-Tail nicht verfügbar ist.
+- `taskSnapshot`: normalisierte Taskdaten mit Status, Exit-Code, Message, Zeitstempeln und Container-ID.
+
+`fetchPortainerDockerText` benötigt `PORTAINER_ENDPOINT_ID` und `QUANTUM_API_KEY`; HTTP-Fehler der Portainer API werden mit Statuscode und Ressourcenpfad gemeldet. Wenn `SVA_MIGRATION_JOB_KEEP_FAILED_STACK` truthy gesetzt ist, bleibt der fehlgeschlagene Migrationsjob-Stack für manuelle Diagnose bestehen. Ohne diese Variable wird der Job-Stack weiterhin automatisch entfernt.
+
+Das Entrypoint-Skript führt `goose up` direkt aus und gibt danach den finalen Goose-Status aus. Ein vorangestellter Statuscheck ist kein Pflichtschritt mehr und darf einen ansonsten lauffähigen Migrationslauf nicht blockieren.
+
+## Benchmark vor Produktivbetrieb
+
+Vor einem produktiven Rollout sind zwei Messreihen verpflichtend:
+
+1. Cold Path: erster Aufruf ohne gefüllte Credential-/Token-Caches.
+2. Warm Path: wiederholter Aufruf mit vorhandenen Credential-/Token-Caches.
+
+Zu erfassen:
+
+- End-to-End-Latenz der Studio-Server-Funktion
+- Hop-Latenz für DB, Keycloak, OAuth2 und GraphQL aus OTEL
+- Retry-Anteil und Timeout-Quote
+- Cache-Hit/Miss-Verhältnis
+
+Empfohlene Freigaberegel:
+
+- Kein Rollout, solange Cold/Warm-Path nicht dokumentiert und fachlich bewertet wurden.
+
+### Benchmark-Vorbereitung (lokal/CI)
+
+Es steht ein ausführbares Skript für die Messvorbereitung bereit:
+
+```bash
+pnpm benchmark:sva-mainserver
+```
+
+Erforderliche Umgebungsvariablen:
+
+- `SVA_MS_BENCH_GRAPHQL_URL`
+- `SVA_MS_BENCH_OAUTH_TOKEN_URL`
+- `SVA_MS_BENCH_CLIENT_ID`
+- `SVA_MS_BENCH_CLIENT_SECRET`
+
+Optionale Umgebungsvariablen:
+
+- `SVA_MS_BENCH_COLD_RUNS` (Default: `3`)
+- `SVA_MS_BENCH_WARM_RUNS` (Default: `20`)
+- `SVA_MS_BENCH_QUERY` (Default: `{ __typename }`)
+- `SVA_MS_BENCH_OUTPUT` (Default: `artifacts/benchmark/sva-mainserver-benchmark.json`)
+
+Der Report enthält p50/p95/min/max für OAuth- und GraphQL-Latenzen getrennt nach Cold Path und Warm Path.
+
+### Letzte Messung (Staging, de-musterhausen)
+
+Messzeitpunkt: `2026-03-15T11:46:34.428Z`
+
+Konfiguration:
+
+- Cold Runs: `3`
+- Warm Runs: `20`
+- Query: `{ __typename }`
+
+Ergebnisse:
+
+- Cold Path OAuth p95: `99.65 ms`
+- Cold Path GraphQL p95: `58.03 ms`
+- Warm Path OAuth p95: `23.37 ms`
+- Warm Path GraphQL p95: `33.29 ms`
+
+Report-Datei:
+
+- `artifacts/benchmark/sva-mainserver-benchmark.json`
+
+## Inhaltsprojektion betreiben
+
+Die Inhaltsübersicht verwendet standardmäßig schlanke Mainserver-Listenadapter, partielle Reads und eine frühe Antwort nach der Hot-Phase:
+
+- `SVA_CONTENT_PROJECTION_ADAPTER_MODE=slim|legacy` (Standard: `slim`)
+- `SVA_CONTENT_PROJECTION_PARTIAL_READS_ENABLED=true|false` (Standard: `true`)
+- `SVA_CONTENT_PROJECTION_HOT_COMPLETION_ENABLED=true|false` (Standard: `true`)
+
+Für DataProvider-gebundene Schreiboperationen gelten zusätzlich:
+
+- `SVA_MAINSERVER_SCOPE_RESOLVER_MODE=shadow|automatic|compatibility` (Standard: `shadow`)
+- `SVA_MAINSERVER_ACTING_PRINCIPAL_CONTRACT_MODE=legacy_compatible|required` (Standard: `legacy_compatible`)
+- `SVA_MAINSERVER_CONFIRMED_CAPABILITIES=<Action-ID,...>` (Standard: leer)
+
+Aktivierungsreihenfolge, Diagnosekriterien und Rollback sind im [Guide zur Mainserver-DataProvider-Autorenschaft](development--mainserver-data-provider-authoring) beschrieben.
+
+Der Wert wird in den getrackten Remote-Profilen für Dev, Staging und Production explizit geführt. Development und Staging sind nach erfolgreicher Dev-Abnahme auf `automatic` gesetzt; Production bleibt bis zur erfolgreichen Staging-Abnahme auf `shadow`. `automatic` darf erst nach erfolgreicher Identity-Verifikation der aktiven persönlichen und organisatorischen Credential-Versionen sowie ausgewerteten Shadow-Differenzen aktiviert werden. Im automatischen Modus erweitern fehlende Bindungen den Scope nicht.
+
+Ein nicht finaler Listenstand meldet `availableCount` und `isTotalFinal=false`; `totalCount` fehlt dann bewusst. Pro Typ liefern die Refresh-Metadaten Snapshot-Zustand, Phase, abgeschlossene Page, verfügbare Anzahl, Invalid-Zähler und den letzten Fehler.
+
+Rollback-Reihenfolge:
+
+1. `SVA_CONTENT_PROJECTION_HOT_COMPLETION_ENABLED=false` setzen, damit neue Requests vollständige Läufe abwarten.
+2. `SVA_CONTENT_PROJECTION_ADAPTER_MODE=legacy` setzen und eine vollständige Reconciliation abschließen lassen.
+3. Erst danach bei Bedarf `SVA_CONTENT_PROJECTION_PARTIAL_READS_ENABLED=false` setzen.
+
+Die Migration und ihre additiven Sync-State-Spalten werden bei einem Runtime-Rollback nicht zurückgenommen. Bereits laufende alte Generationen dürfen nach einer Mutation keine Pages, Finalisierung oder Löschung mehr schreiben.
+
+## Organisationszugang provisionieren
+
+Die lokale Organisationserstellung ist führend. Nach ihrem Commit versucht Studio best-effort, einen zweckgebundenen technischen Keycloak-Account und den zugehörigen Mainserver-Zugang zu erzeugen. Fehlende Mainserver-Konfiguration oder persönliche Mainserver-Credentials des handelnden Administrators lassen die Organisation bestehen und setzen den sichtbaren Zustand auf `not_provisioned`.
+
+Ein berechtigter Administrator kann den Vorgang aus der Organisationsdetailseite erneut starten. Der Serververtrag lautet:
+
+```http
+POST /api/v1/iam/organizations/:organizationId/provision-mainserver
+Idempotency-Key: <eindeutiger Wert>
+```
+
+Es genügt `iam.org.write`; zusätzliche Accountrechte sind nicht erforderlich. Der Request enthält keine frei wählbaren Studio-/Keycloak-Rollen, Gruppen, Einladungsoptionen oder technischen Accountattribute. Der technische Account behält deshalb leere Studio-/Keycloak-Rollen und Gruppen. Wie bei persönlichen Accounts sendet Studio an den Mainserver jedoch fest `role: "studio"`, damit neue persönliche und organisatorische Zugänge die erforderlichen Mainserver-Verwaltungsrechte erhalten. Fehlt `role` bei anderen Aufrufern, verwendet der Mainserver weiterhin seine Defaultrolle `restricted`. Der Bootstrap verwendet ausschließlich die persönlichen Mainserver-Credentials des Actors und nie den aktiven Organisationskontext.
+
+Bei einer Reprovisionierung sendet Studio `role: "studio"` erneut; der Mainserver bewahrt dabei die bestehende Rolle. Es erfolgt keine automatische Migration bereits vorhandener Nutzer. Cross-Tenant-Provisionierung wird vom Mainserver mit HTTP `403`, eine ungültige Rolle mit HTTP `422` abgelehnt; beide Antworten gelten als sichere, nicht wiederholbare Provisioning-Fehler und dürfen keine Secrets oder unkontrollierten Upstream-Details exponieren.
+
+Operativ relevante Zustände:
+
+- `not_provisioned`: Voraussetzung fehlt oder es existiert noch kein vollständiger Zugang;
+- `provisioning`: eine Lease-geschützte Operation läuft;
+- `verification_required`: Credentials sind vorhanden, die DataProvider-Bindung ist aber noch nicht bestätigt;
+- `ready`: Credentials und Binding sind konfliktfrei bestätigt;
+- `failed`: der Upstream-Aufruf ist sicher fehlgeschlagen und kann wiederholt werden;
+- `reconciliation_required`: Lost Response, lokale Teilpersistenz oder Binding-Konflikt müssen zuerst vervollständigt beziehungsweise geprüft werden.
+
+Bei `verification_required`, `reconciliation_required` oder `ready` verifiziert ein expliziter Retry zuerst die vorhandenen Organisations-Credentials über `/data_provider.json`. Stimmen die bereits am technischen Account gespeicherten Attribute exakt mit den verifizierten Credentials überein, entfällt der redundante Keycloak-Write; die Oberfläche bestätigt den aktuellen Stand. Eine bestehende DataProvider-Bindung wird bei Abweichung nie überschrieben. Während einer aktiven Lease ist der Hard Delete des zugeordneten Accounts blockiert; danach bleiben gültige Organisations-Credentials und Bindungen trotz gelöster Accountreferenz erhalten.
+
+Logs und Audit enthalten nur Instanz, Organisation, technische IDs, Trigger, Operationsreferenz, Phase, Ergebnis und sicheren Fehlercode. Application-Secret, Token und rohe Mainserver-Antworten dürfen dort nicht erscheinen.

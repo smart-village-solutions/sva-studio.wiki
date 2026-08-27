@@ -1,0 +1,88 @@
+> Automatisch aus [`docs/development/README.md`](https://github.com/smart-village-solutions/sva-studio/blob/main/docs/development/README.md) veröffentlicht. Änderungen bitte im Repository vornehmen.
+
+# Entwicklung
+
+## Bereichsvertrag
+
+| Merkmal        | Festlegung                                                                                                                |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Zweck          | Lokales Setup, Entwicklungsabläufe, Teststrategie, technische Qualitätsregeln und implementierungsnahe Verträge           |
+| Zielgruppe     | Entwicklerinnen und Entwickler, technische Reviewer und Maintainer                                                        |
+| Autorität      | Führend für die praktische Umsetzung; Architekturentscheidungen bleiben den arc42-Seiten und kanonischen ADRs vorbehalten |
+| Ownership      | Das Team beziehungsweise Package, das den beschriebenen Entwicklungs- oder Testpfad besitzt                               |
+| Pflege-Trigger | Änderungen an Toolchain, Workspace-Struktur, lokalen Laufzeitprofilen, Tests, Entwicklungs-APIs oder Qualitäts-Gates      |
+
+Neue implementierungsnahe Dokumentation wird hier abgelegt. Betriebsanleitungen gehören nach [Betrieb](operations), stabile Verträge nach [Referenz](reference) und Prozessregeln nach [Governance](governance).
+
+## Einstieg und lokale Umgebung
+
+- [Entwicklungs-Playbook](development--playbook)
+- [Runtime-Profile und Betriebsmodi](development--runtime-profile-betrieb)
+- [PostgreSQL-Setup](development--postgres-setup)
+- [Redis-Setup für lokale Entwicklung](development--redis-setup)
+- [Lokaler Dev-Auth-Modus](development--lokaler-dev-auth-modus)
+- [Monitoring-Stack](development--monitoring-stack)
+- [Observability Best Practices](development--observability-best-practices)
+- [App-E2E- und Integrationstests](development--app-e2e-integration-testing)
+- [Testing-Strategie](development--testing-strategy)
+- [Testing und Coverage](development--testing-coverage)
+
+## Server, IAM und Daten
+
+- [IAM-Baseline-Seeding](development--iam-baseline-seeding)
+- [IAM-Schlüsselmanagement-Strategie](development--iam-schluesselmanagement-strategie)
+- [IAM-Server-Modularisierung](development--iam-server-modularization)
+- [Permission-Denial-Vertrag](development--permission-denial-contract)
+- [Plugin-Operations-Plattform](development--plugin-operations-platform)
+- [SVA-Mainserver-Runbook für Entwicklung](development--runbook-sva-mainserver)
+- [Server-Package-Runtime-Guards](development--server-package-runtime-guards)
+- [Studio-DB-Schema](development--studio-db-schema)
+- [SQL-Snapshot des Studio-DB-Schemas (Quellartefakt)](https://github.com/smart-village-solutions/sva-studio/blob/main/docs/development/studio-db-schema-final.sql "Quellartefakt im Repository")
+- [Waste-Management-Portierungsstrategie](development--waste-management-portierungsstrategie)
+
+## Studio-UI und Interaktionsverträge
+
+- [Action Feedback](development--action-feedback)
+- [Builder.io lokal bearbeiten](development--builder-io-local-editing)
+- [Studio-Form-Migrationsinventur](development--studio-form-migrationsinventur)
+- [Studio-Foundations-Governance](development--studio-foundations-governance)
+- [Browser-Testgrundlage für Studio-Instanzen](development--studio-instanz-browser-testgrundlage)
+- [Standard für Studio-Listen](development--studio-list-page-standard)
+- [Inventar der Speicheraktionen](development--studio-save-action-inventory)
+- [Feedback für Studio-Speicheraktionen](development--studio-save-feedback)
+- [Standard für Übersichts- und Detailseiten](development--studio-uebersichts-und-detailseiten-standard)
+- [UI-Shell und Theming](development--ui-shell-theming)
+
+## Qualität, Reviews und Werkzeuge
+
+- [Komplexitäts- und Qualitätsgovernance](development--complexity-quality-governance)
+- [Dokumentations-Integritätsgate](development--dokumentations-integritaetsgate)
+- [Fallow-Agent-Integration](development--fallow-agent-integration)
+- [Fast-Check-Hotspots](development--fast-check-hotspots)
+- [Improve-Agent-Integration](development--improve-agent-integration)
+- [pnpm-Supply-Chain-Härtung](development--pnpm-supply-chain-hardening)
+- [Lokale Bearbeitung des Projektberichts](development--project-report-lokale-bearbeitung)
+- [QS-Mindeststandard](development--qs-mindeststandard-sva-studio)
+- [Review-Agent-Governance](development--review-agent-governance)
+- [SonarCloud Security Hotspots](development--sonarcloud-security-hotspots)
+- [Stagehand Admin Exploration](development--stagehand-admin-exploration)
+
+## Migrierte Anleitungen und lokale Setups
+
+- [Accessibility](development--accessibility)
+- [i18n-Key-Konventionen für die Account-UI](development--i18n-key-konventionen-account-ui)
+- [i18n-Abdeckung für Account- und Admin-UI](development--iam-i18n-abdeckung)
+- [Lokale Entwicklung mit Instanz-Registry](development--instance-registry-local-development)
+- [Keycloak-Login-Theme `sva-kern2`](development--keycloak-login-theme-kern2)
+- [Keycloak-Theme `MQGB-Keycloak`](development--keycloak-mqgb-theme)
+- [Lokale Instanz-Datenbank initialisieren](development--lokale-instanz-db-initialisierung)
+- [Mainserver-DataProvider-Autorenschaft](development--mainserver-data-provider-authoring)
+- [Migration auf namespaced Plugin-Action-IDs](development--plugin-action-migration)
+- [Plugin-Entwicklung im Studio](development--plugin-development)
+- [Redis-Setup für lokale Entwicklung](development--redis-setup)
+
+Die vollständige Alt-/Neu-Pfadzuordnung steht im [Migrationsnachweis](governance--dokumentationsmigration).
+
+## Benachbarte Bereiche
+
+[Dokumentationsübersicht](dokumentation) · [Betrieb](operations) · [Referenz](reference) · [Governance](governance) · [Architektur](architecture)

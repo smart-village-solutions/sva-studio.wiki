@@ -25,6 +25,7 @@ How-to-Anleitungen gehören nach [Entwicklung](development), ausführbare Runboo
 
 - [Komponenten-Mapping für die Account-UI](reference--account-ui-komponenten-mapping)
 - [Content-Management-Core-Vertrag](reference--content-management-core-contract)
+- [Inhaber von Inhalten übertragen](reference--content-ownership-transfer)
 - [Featured Projects](reference--featured-projects)
 - [IAM-Authorization-API-Vertrag](reference--iam-authorization-api-contract)
 - [IAM-Authorization-Reason-Codes](reference--iam-authorization-reason-codes)

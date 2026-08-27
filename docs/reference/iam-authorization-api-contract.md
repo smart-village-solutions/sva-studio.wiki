@@ -422,6 +422,6 @@ Liefert die vereinte Actor+Target-Historie für `/admin/users/:userId`.
 
 ## Ergänzende Artefakte
 
-- Reason-Code-Katalog: `docs/guides/iam-authorization-reason-codes.md`
-- OpenAPI 3.0: `docs/guides/iam-authorization-openapi-3.0.yaml`
+- Reason-Code-Katalog: `docs/reference/iam-authorization-reason-codes.md`
+- OpenAPI 3.0: `docs/api/iam-authorization-openapi-3.0.yaml`
 - Testmatrix: `docs/reports/iam-authorization-testmatrix-2026-02-28.md`

@@ -2,7 +2,7 @@
 
 ## Zweck und Grenze
 
-Dieses Runbook beschreibt die einmalige Offline-Migration der vorhandenen Supabase-Waste-Datenbank ausschließlich für `bb-prignitz`. Die Zieldatenbank wird zuvor durch die normale Aktivierung von `waste-management` provisioniert. Das Runbook legt weder Datenbank noch Interface manuell an und führt keinen zweiten Studio-Rolloutpfad ein; Deployments folgen ausschließlich dem [Studio-Rollout-Prozess](./studio-rollout-process.md).
+Dieses Runbook beschreibt die einmalige Offline-Migration der vorhandenen Supabase-Waste-Datenbank ausschließlich für `bb-prignitz`. Die Zieldatenbank wird zuvor durch die normale Aktivierung von `waste-management` provisioniert. Das Runbook legt weder Datenbank noch Interface manuell an und führt keinen zweiten Studio-Rolloutpfad ein; Deployments folgen ausschließlich dem [Studio-Rollout-Prozess](../guides/studio-rollout-process.md).
 
 Ein verlustfreier Rückwechsel ist nur möglich, solange nach dem finalen Dump keine Schreibzugriffe auf der neuen Zieldatenbank freigegeben wurden. Nach der Freigabe wäre jeder Rückwechsel eine neue Datenmigration. Die Supabase-Quelle bleibt anschließend 14 Tage als Vergleichs- und Notfallquelle erhalten, ohne von einer produktiven Waste-Runtime verwendet zu werden.
 

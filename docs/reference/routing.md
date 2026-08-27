@@ -6,9 +6,9 @@ Geschützte Host- und Plugin-Routen verwenden den zentral aufgelösten Effective
 
 `/auth/me` liefert Identität und Session-Kontext. Seine flache Permission-Projektion ist keine führende Route-Entscheidung. Scope- und Organisationswechsel erhöhen die Access-Generation; verspätete Antworten einer vorherigen Generation dürfen keinen Route- oder Sidebar-Link wieder freigeben.
 
-Mutationscontrols und ihre unabhängige Serverautorisierung sind unter [Servergrenze für scopegebundenen UI-Zugriff](./guides/ui-access-server-enforcement.md) inventarisiert.
+Mutationscontrols und ihre unabhängige Serverautorisierung sind unter [Servergrenze für scopegebundenen UI-Zugriff](./ui-access-server-enforcement.md) inventarisiert.
 
-Ausfuehrliche Architektur-Dokumentation: [docs/architecture/routing-architecture.md](./architecture/routing-architecture.md)
+Ausfuehrliche Architektur-Dokumentation: [docs/architecture/routing-architecture.md](../architecture/routing-architecture.md)
 
 ## Ist-Stand
 

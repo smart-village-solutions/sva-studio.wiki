@@ -195,7 +195,7 @@ Wenn eine dieser Fragen mit Nein beantwortet wird, bleibt der Alias ein bewusste
 ## Referenzen
 
 - [Plugin-Entwicklung](./plugin-development.md)
-- [Servergrenze für scopegebundenen UI-Zugriff](./ui-access-server-enforcement.md)
+- [Servergrenze für scopegebundenen UI-Zugriff](../reference/ui-access-server-enforcement.md)
 - [arc42 Querschnittliche Konzepte](../architecture/08-cross-cutting-concepts.md)
 - [arc42 Architekturentscheidungen](../architecture/09-architecture-decisions.md)
 - [ADR-034: Plugin-SDK-Vertrag v1](../adr/ADR-034-plugin-sdk-vertrag-v1.md)

@@ -117,7 +117,7 @@ Für eine KERN-2-nahe Anmutung der Keycloak-Anmeldeseiten kann pro Tenant-Realm 
 gesetzt werden.
 
 Die zugehörige Repository-Ablage und der Deployment-Pfad sind unter
-[Keycloak-Login-Theme `sva-kern2`](./keycloak-login-theme-kern2.md)
+[Keycloak-Login-Theme `sva-kern2`](../development/keycloak-login-theme-kern2.md)
 dokumentiert.
 
 ## Claim-Vertrag für Studio

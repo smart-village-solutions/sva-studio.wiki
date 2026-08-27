@@ -39,4 +39,4 @@ Der Check schlägt fehl bei:
 ## Ergänzende Konventionen
 
 - Namensschema: `<bereich>.<seite>.<element>`
-- Konventionen: `docs/guides/i18n-key-konventionen-account-ui.md`
+- Konventionen: `docs/development/i18n-key-konventionen-account-ui.md`

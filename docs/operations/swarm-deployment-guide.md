@@ -2,7 +2,7 @@
 
 ## Geltungsbereich
 
-Dieses Dokument beschreibt die technische Swarm-Grundlage und das nicht produktive Demo-Profil. Es ist keine Anleitung für reguläre Rollouts nach Dev, Staging oder Production. Dafür gilt ausschließlich der [kanonische Studio-Rollout](./studio-rollout-process.md).
+Dieses Dokument beschreibt die technische Swarm-Grundlage und das nicht produktive Demo-Profil. Es ist keine Anleitung für reguläre Rollouts nach Dev, Staging oder Production. Dafür gilt ausschließlich der [kanonische Studio-Rollout](../guides/studio-rollout-process.md).
 
 ## Infrastrukturvertrag
 
@@ -54,7 +54,7 @@ Vor einer erstmaligen Inbetriebnahme müssen vorhanden sein:
 - TLS für Root- und Tenant-Hosts,
 - die verifizierten Backup-Domains für Staging und Production.
 
-Die verbindlichen Namen und Domains stehen im [kanonischen Studio-Rollout](./studio-rollout-process.md). Netzwerk-IDs dürfen nie aus älteren Reports übernommen werden; maßgeblich sind Name und aktuelle Live-ID am Zielendpoint.
+Die verbindlichen Namen und Domains stehen im [kanonischen Studio-Rollout](../guides/studio-rollout-process.md). Netzwerk-IDs dürfen nie aus älteren Reports übernommen werden; maßgeblich sind Name und aktuelle Live-ID am Zielendpoint.
 
 ## Diagnose
 
@@ -70,7 +70,7 @@ Bei `401 Invalid JWT token` ist auch ein veralteter lokaler `QUANTUM_API_KEY` al
 
 ## Weiterführende Dokumente
 
-- Regulärer Studio-Rollout: [`studio-rollout-process.md`](./studio-rollout-process.md)
+- Regulärer Studio-Rollout: [`studio-rollout-process.md`](../guides/studio-rollout-process.md)
 - Swarm-Diagnose, Restore und Incident-Recovery: [`swarm-deployment-runbook.md`](./swarm-deployment-runbook.md)
 - Deployment-Architektur: [`07-deployment-view.md`](../architecture/07-deployment-view.md)
 - Monitoring: [`monitoring-stack.md`](../development/monitoring-stack.md)

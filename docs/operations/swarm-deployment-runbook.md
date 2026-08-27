@@ -2,7 +2,7 @@
 
 ## Zweck und Grenze
 
-Dieses Runbook beschreibt Infrastrukturprüfung, Diagnose, Restore und Incident-Recovery für die Studio-Swarm-Stacks. Der reguläre Rollout nach Dev, Staging und Production ist ausschließlich im [kanonischen Studio-Rollout](./studio-rollout-process.md) definiert und wird durch GitHub Actions ausgeführt.
+Dieses Runbook beschreibt Infrastrukturprüfung, Diagnose, Restore und Incident-Recovery für die Studio-Swarm-Stacks. Der reguläre Rollout nach Dev, Staging und Production ist ausschließlich im [kanonischen Studio-Rollout](../guides/studio-rollout-process.md) definiert und wird durch GitHub Actions ausgeführt.
 
 Direkte Portainer-, Docker- oder Quantum-Mutationen aus diesem Runbook sind keine alternative Releaseprozedur. Sie benötigen einen dokumentierten Incident, ein explizites Ziel und eine anschließende Verifikation gegen den kanonischen Vertrag.
 
@@ -197,7 +197,7 @@ Root- und Wildcard-DNS jeder Umgebung müssen auf denselben vorgesehenen Swarm-I
 
 ## Referenzen
 
-- Regulärer Rollout: [`studio-rollout-process.md`](./studio-rollout-process.md)
+- Regulärer Rollout: [`studio-rollout-process.md`](../guides/studio-rollout-process.md)
 - Deployment-Überblick: [`deployment-overview.md`](./deployment-overview.md)
 - Architektur: [`07-deployment-view.md`](../architecture/07-deployment-view.md)
 - Backup-ADR: [`ADR-048`](../adr/ADR-048-zentraler-backup-agent-mit-gehaertetem-https-trigger.md)

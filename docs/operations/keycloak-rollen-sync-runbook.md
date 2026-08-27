@@ -125,7 +125,7 @@ Leitplanken:
    - Root-Host/Platform-Scope: Plattform-Service-Account und Plattform-Realm prüfen.
    - Tenant-Host/Instance-Scope: `tenantAdminClient.clientId`, Tenant-Admin-Client-Secret, Realm-Zuordnung und Rechte im Tenant-Realm prüfen.
 5. Bei Tenant-`IDP_FORBIDDEN` keinen Fallback auf globale Plattform-Credentials verwenden; stattdessen Tenant-Admin-Client über die Instanzverwaltung neu provisionieren, Secret rotieren oder den Tenant-Admin zurücksetzen.
-6. Die Rollenmatrix des betroffenen Service-Accounts gegen `docs/guides/keycloak-service-account-setup-iam.md` prüfen.
+6. Die Rollenmatrix des betroffenen Service-Accounts gegen `docs/operations/keycloak-service-account-setup-iam.md` prüfen.
 7. Bei `DB_WRITE_FAILED` Postgres-Verfügbarkeit und die IAM-Rollenpersistenz verifizieren.
 
 ### Tenant-IAM-Access-Probe schlägt fehl

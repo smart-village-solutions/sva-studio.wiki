@@ -1,13 +1,13 @@
 # Deployment-Überblick
 
-Dieses Dokument ordnet die unterschiedlichen Deploymentprofile ein. Für reguläre Studio-Rollouts nach Dev, Staging und Production ist ausschließlich der [kanonische Studio-Rollout](./studio-rollout-process.md) verbindlich.
+Dieses Dokument ordnet die unterschiedlichen Deploymentprofile ein. Für reguläre Studio-Rollouts nach Dev, Staging und Production ist ausschließlich der [kanonische Studio-Rollout](../guides/studio-rollout-process.md) verbindlich.
 
 ## Profile und Zuständigkeit
 
 | Profil | Zweck | Normative Quelle |
 | --- | --- | --- |
 | Lokale Entwicklung | Entwicklung, Tests und lokale Keycloak-Integration | [`runtime-profile-betrieb.md`](../development/runtime-profile-betrieb.md) |
-| Studio Dev/Staging/Production | gemeinsamer Swarm-Rollout über immutable Images und GitHub Actions | [`studio-rollout-process.md`](./studio-rollout-process.md) |
+| Studio Dev/Staging/Production | gemeinsamer Swarm-Rollout über immutable Images und GitHub Actions | [`studio-rollout-process.md`](../guides/studio-rollout-process.md) |
 | Swarm-Infrastruktur | Ersteinrichtung, Diagnose, Restore und Incident-Recovery | [`swarm-deployment-runbook.md`](./swarm-deployment-runbook.md) |
 | Demo | nicht produktives, vereinfachtes Swarm-Profil | [`swarm-deployment-guide.md`](./swarm-deployment-guide.md) |
 | Public Waste Web | eigenständiger tag-basierter Releasepfad | [`public-waste-web-release-runbook.md`](./public-waste-web-release-runbook.md) |
@@ -27,7 +27,7 @@ main → Build → Dev → manuelles Staging → manuell freigegebenes Productio
 - Die GitHub-Environments `staging` und `prod` bilden die Freigabe- und Secret-Grenzen.
 - Nach einem Swarm-Update werden zur Konvergenz bis zu 50 Erreichbarkeitsprüfungen im Abstand von zehn Sekunden berücksichtigt.
 
-Die vollständige Reihenfolge, Eingaben, Stacknamen, Domains, Buckets und Erfolgskriterien stehen ausschließlich im [kanonischen Studio-Rollout](./studio-rollout-process.md).
+Die vollständige Reihenfolge, Eingaben, Stacknamen, Domains, Buckets und Erfolgskriterien stehen ausschließlich im [kanonischen Studio-Rollout](../guides/studio-rollout-process.md).
 
 Infrastrukturannahme: Traefik auf `sva` läuft derzeit v3.6. Studio-Rollouts nutzen den bestehenden Ingress-Vertrag, verändern den Traefik-Stack aber nicht.
 
@@ -49,4 +49,4 @@ Das verpflichtende Promote-Backup bei Migration oder Bootstrap ist ein PostgreSQ
 
 ## Historische Dokumente
 
-Reports, Staging-Unterlagen, PR-Dokumente, Planungsdokumente und archivierte OpenSpec-Changes beschreiben den Zustand zu einem bestimmten Zeitpunkt. Sie sind keine aktuelle Betriebsanweisung. Bei Widersprüchen gilt immer der [kanonische Studio-Rollout](./studio-rollout-process.md) zusammen mit den tatsächlich versionierten Workflows.
+Reports, Staging-Unterlagen, PR-Dokumente, Planungsdokumente und archivierte OpenSpec-Changes beschreiben den Zustand zu einem bestimmten Zeitpunkt. Sie sind keine aktuelle Betriebsanweisung. Bei Widersprüchen gilt immer der [kanonische Studio-Rollout](../guides/studio-rollout-process.md) zusammen mit den tatsächlich versionierten Workflows.

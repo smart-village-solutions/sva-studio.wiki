@@ -98,6 +98,6 @@ Metadaten- und Sichtbarkeitsänderungen laufen ebenfalls über den hostseitigen 
 
 ## Referenzen
 
-- [Plugin-Entwicklung](./plugin-development.md)
+- [Plugin-Entwicklung](../development/plugin-development.md)
 - [Architekturentscheidungen](../architecture/09-architecture-decisions.md)
 - [Risiken und technische Schulden](../architecture/11-risks-and-technical-debt.md)

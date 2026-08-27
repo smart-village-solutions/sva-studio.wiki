@@ -18,7 +18,7 @@ Sicherer Rollout des Changes `add-account-user-management-ui` inklusive Datenban
    - `0004_iam_account_profile.sql`
    - `0005_iam_idempotency_keys.sql`
    - `0006_iam_activity_log_archive.sql`
-   - produktionsnahe Remote-Profile führen diese Migrationen ausschließlich über GitHub Actions `Promote` mit `migration_mode=run` aus; Reihenfolge, Backup und Freigaben stehen im [kanonischen Studio-Rollout](./studio-rollout-process.md)
+   - produktionsnahe Remote-Profile führen diese Migrationen ausschließlich über GitHub Actions `Promote` mit `migration_mode=run` aus; Reihenfolge, Backup und Freigaben stehen im [kanonischen Studio-Rollout](../guides/studio-rollout-process.md)
 2. **Migration validieren**
    - `pnpm nx run data:db:migrate:validate`
    - im Remote-Report zusätzlich den Artefaktblock `*.migration-job.json` auf Job-Exit-Code, Task-State und Task-ID prüfen
@@ -103,10 +103,10 @@ Sicherer Rollout des Changes `add-account-user-management-ui` inklusive Datenban
 
 ## Referenzen
 
-- `docs/guides/instance-keycloak-provisioning.md`
-- `docs/guides/keycloak-service-account-setup-iam.md`
-- `docs/guides/keycloak-tenant-realm-bootstrap.md`
-- `docs/guides/iam-acceptance-runbook.md`
-- `docs/guides/iam-alerting-konzept.md`
-- `docs/guides/iam-retention-automation.md`
+- `docs/operations/instance-keycloak-provisioning.md`
+- `docs/operations/keycloak-service-account-setup-iam.md`
+- `docs/operations/keycloak-tenant-realm-bootstrap.md`
+- `docs/operations/iam-acceptance-runbook.md`
+- `docs/operations/iam-alerting-konzept.md`
+- `docs/operations/iam-retention-automation.md`
 - `docs/api/iam-v1.yaml`

@@ -307,5 +307,5 @@ Zur langfristigen Architektur-Governance erzwingen wir Import-Grenzen mit
 ## Hinweise
 
 - TanStack Start läuft im Workspace auf der jeweils aktuellen Node-LTS-Linie
-- Routing erfolgt über eine Code-Registry; siehe docs/routing.md
+- Routing erfolgt über eine Code-Registry; siehe docs/reference/routing.md
 - Package-Manager ist pnpm (siehe pnpm-workspace.yaml)

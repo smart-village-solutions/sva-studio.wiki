@@ -569,7 +569,7 @@ Vor einem Push bevorzugt:
 
 - [arc42 Bausteinsicht](../architecture/05-building-block-view.md)
 - [arc42 Laufzeitsicht](../architecture/06-runtime-view.md)
-- [Studio-Übersichts- und Detailseiten-Standard](../development/studio-uebersichts-und-detailseiten-standard.md)
+- [Studio-Übersichts- und Detailseiten-Standard](./studio-uebersichts-und-detailseiten-standard.md)
 - [Migration auf namespaced Plugin-Action-IDs](./plugin-action-migration.md)
 - [ADR-034: Plugin-SDK-Vertrag v1](../adr/ADR-034-plugin-sdk-vertrag-v1.md)
 - [ADR-041: Plugin-Plattform v2 für externe Distribution](../adr/ADR-041-plugin-plattform-v2-fuer-externe-distribution.md)

@@ -2,7 +2,7 @@
 
 ## Geltungsbereich
 
-Dieses Runbook beschreibt Diagnose und Wiederherstellung für automatisch provisionierte Waste-Datenbanken. Reguläre Rollouts erfolgen ausschließlich nach dem [Studio-Rollout-Prozess](./studio-rollout-process.md). Direkte Datenbank- oder Stack-Eingriffe sind nur Incident-Recovery und kein zweiter Standardpfad.
+Dieses Runbook beschreibt Diagnose und Wiederherstellung für automatisch provisionierte Waste-Datenbanken. Reguläre Rollouts erfolgen ausschließlich nach dem [Studio-Rollout-Prozess](../guides/studio-rollout-process.md). Direkte Datenbank- oder Stack-Eingriffe sind nur Incident-Recovery und kein zweiter Standardpfad.
 
 ## Kanonischer Zustand
 

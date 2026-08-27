@@ -4,8 +4,10 @@ Diese Wiki-Inhalte werden automatisch aus `docs/` synchronisiert.
 
 ## Einstieg
 
-- [Architekturuebersicht (arc42)](docs/architecture/README.md)
-- [Monorepo Struktur](docs/monorepo.md)
+- [Dokumentationsübersicht](docs/README.md)
+- [Architekturübersicht (arc42)](docs/architecture/README.md)
+- [Architekturentscheidungen (ADRs)](docs/adr/README.md)
+- [Monorepo-Struktur](docs/monorepo.md)
 - [Routing](docs/routing.md)
-- [Monitoring Stack](docs/development/monitoring-stack.md)
-- [Testing & Coverage Governance](docs/development/testing-coverage.md)
+- [Monitoring-Stack](docs/development/monitoring-stack.md)
+- [Testing und Coverage Governance](docs/development/testing-coverage.md)

@@ -1,6 +1,7 @@
 - [Home](Home)
+- [Dokumentationsübersicht](docs/README.md)
 - [Architektur (arc42)](docs/architecture/README.md)
-- [Architekturentscheidungen (ADRs)](docs/architecture/decisions/README.md)
+- [Architekturentscheidungen (ADRs)](docs/adr/README.md)
 - [Monorepo](docs/monorepo.md)
 - [Routing](docs/routing.md)
 - [Monitoring](docs/development/monitoring-stack.md)

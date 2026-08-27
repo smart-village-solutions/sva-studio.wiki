@@ -1,4 +1,0 @@
-{
-  "prNumber": 777,
-  "body": "Der zentrale Datenbank-Backup-Dienst ist jetzt mit dem bestehenden MinIO-Dateiserver kompatibel und kann Backup-Aufträge zuverlässig speichern."
-}

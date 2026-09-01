@@ -24,6 +24,7 @@ Die Dokumente unterscheiden bewusst zwischen Überblick, technischer Infrastrukt
 - [IAM-Deployment-Runbook](operations--iam-deployment-runbook)
 - [IAM-Acceptance-Runbook](operations--iam-acceptance-runbook)
 - [Studio-Instanz-MCP-Betrieb](operations--studio-instance-mcp-betrieb)
+- [Plugin-Tenant-Lifecycle-Betrieb](operations--plugin-tenant-lifecycle-operations)
 - [Waste-Tenant-Datenbankbetrieb](operations--waste-tenant-database-operations)
 
 ## Weitere Runbooks und Betriebsverträge

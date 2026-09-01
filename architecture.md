@@ -38,6 +38,7 @@ Der einzige normative Bedienablauf für Studio-Rollouts nach Dev, Staging und Pr
 ## Bestehende Architekturdokumente
 
 - [Routing](architecture--routing-architecture)
+- [SSF-Control-Plane im SVA Studio: Zielbild](architecture--ssf-studio-control-plane-zielbild)
 - [Kontextbezogene Anwenderdokumentation](architecture--contextual-user-documentation)
 - [Logging und Observability](architecture--logging-architecture)
 - [Session-Analyse](architecture--session-management-analysis)

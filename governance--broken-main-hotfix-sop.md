@@ -70,13 +70,16 @@ Fehlt eine Bedingung, ist unverzüglich auf Revert zurückzuschalten.
 
 Vor Aufhebung des Merge-Freeze müssen auf `main` grün sein:
 
-1. `Quality Gates / Lint`
-2. `Quality Gates / Unit`
-3. `Quality Gates / Types`
-4. `Runtime Gates / Coverage`
-5. `Runtime Gates / Complexity`
-6. `Runtime Gates / PR Integration` (wenn PR-bezogener Integrationsscope betroffen ist)
-7. `App E2E / App E2E` (wenn `apps/` betroffen ist)
+1. `Lint`
+2. `Unit`
+3. `Types`
+4. `Complexity`
+5. `PR Integration`
+6. `File Placement`
+7. `Coverage`
+
+Wenn `apps/` betroffen ist, muss zusätzlich die eigenständige Main-Evidenz
+`App E2E / App E2E` grün sein.
 
 Zusätzlich verpflichtend:
 

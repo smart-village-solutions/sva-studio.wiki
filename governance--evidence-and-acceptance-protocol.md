@@ -87,13 +87,13 @@ destroy_ttl_days: 14
   "required_status_checks": {
     "strict": true,
     "contexts": [
-      "Quality Gates / Lint",
-      "Quality Gates / Unit",
-      "Quality Gates / Types",
-      "Runtime Gates / Coverage",
-      "Runtime Gates / Complexity",
-      "Runtime Gates / PR Integration",
-      "App E2E / App E2E"
+      "Lint",
+      "Unit",
+      "Types",
+      "Complexity",
+      "PR Integration",
+      "File Placement",
+      "Coverage"
     ]
   }
 }
@@ -117,7 +117,7 @@ Datei: task-12-migration-coverage.log
 <!-- Datei: task-6-comparison-matrix.md -->
 
 | Kriterium | Vercel | Self-Hosted |
-|-----------|--------|-------------|
+| --------- | ------ | ----------- |
 | Setup     | 5      | 3           |
 | Security  | 4      | 5           |
 | Isolation | 4      | 5           |
@@ -333,7 +333,7 @@ done
 
 1. **Branch-Protection Required Checks vollständig**
    - Evidence: `.sisyphus/evidence/task-10-branch-protection.json`
-   - Muss: JSON enthält die konfigurierten Required Checks inkl. `Runtime Gates / Coverage`
+   - Muss: JSON enthält die konfigurierten Required Checks inkl. `Coverage`
 
 2. **Merge-Queue Bypass-Regel dokumentiert**
    - Evidence: `.sisyphus/evidence/task-10-merge-queue-error.txt`

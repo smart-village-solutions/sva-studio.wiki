@@ -41,7 +41,8 @@ Failure:
 
 - Regex fehlt oder weicht vom finalen Pattern ab
 - `stack` ist im Pattern nicht enthalten
-  Frequency: on\_demand
+
+Frequency: on\_demand
 
 ***
 
@@ -66,7 +67,8 @@ Failure:
 
 - Hook-Zeile nicht auffindbar
 - Governance-Hinweis zur Migration fehlt
-  Frequency: weekly
+
+Frequency: weekly
 
 ***
 
@@ -95,7 +97,8 @@ Failure:
 
 - Einer der TTL-Werte fehlt
 - Ein TTL-Wert ist nicht numerisch
-  Frequency: daily
+
+Frequency: daily
 
 ***
 
@@ -119,7 +122,8 @@ Failure:
 
 - Stack-Tiefe nicht definiert
 - Wert ist ungleich 3
-  Frequency: per\_PR
+
+Frequency: per\_PR
 
 ***
 
@@ -146,7 +150,8 @@ Failure:
 
 - `cadence_hours` fehlt
 - `after_parent_merge_hours` fehlt
-  Frequency: daily
+
+Frequency: daily
 
 ***
 
@@ -174,7 +179,8 @@ Failure:
 
 - Weniger als vier Stale-Trigger vorhanden
 - `ttl_breach_hours` ist nicht 0
-  Frequency: daily
+
+Frequency: daily
 
 ***
 
@@ -200,7 +206,8 @@ Failure:
 
 - Ein Eskalationslevel fehlt
 - Fälligkeiten sind nicht 8/24/48 Stunden
-  Frequency: weekly
+
+Frequency: weekly
 
 ***
 
@@ -211,51 +218,53 @@ Tool: `bash`
 Command:
 
 ```bash
-grep -E '`(Quality Gates / Lint|Quality Gates / Unit|Quality Gates / Types|Runtime Gates / Coverage|Runtime Gates / Complexity|Runtime Gates / PR Integration|App E2E / App E2E)`' docs/governance/merge-review-gates.md
+grep -E '^\| `(Lint|Unit|Types|Complexity|PR Integration|File Placement|Coverage)` \|' docs/governance/merge-review-gates.md
 ```
 
 Expected:
 
 ```
-`Quality Gates / Lint`
-`Quality Gates / Unit`
-`Quality Gates / Types`
-`Runtime Gates / Coverage`
-`Runtime Gates / Complexity`
-`Runtime Gates / PR Integration`
-`App E2E / App E2E`
+`Lint`
+`Unit`
+`Types`
+`Complexity`
+`PR Integration`
+`File Placement`
+`Coverage`
 ```
 
 Failure:
 
 - Einer der dokumentierten Check-Namen fehlt
 - Check-Name ist umbenannt oder unspezifisch
-  Frequency: per\_PR
+
+Frequency: per\_PR
 
 ***
 
-### Check #9: E2E-Pfadkonditionen sind dokumentiert
+### Check #9: App E2E bleibt separate Release-Evidenz
 
 Governance Source: T4 - merge-review-gates.md
 Tool: `bash`
 Command:
 
 ```bash
-grep -F "nur bei Pfadtreffern" docs/governance/merge-review-gates.md && grep -F "apps/sva-studio-react/**" docs/governance/merge-review-gates.md
+grep -F '`App E2E / App E2E` bleibt eigenständige' docs/governance/merge-review-gates.md && grep -F "name: App E2E" .github/workflows/app-e2e.yml
 ```
 
 Expected:
 
 ```
-`App E2E / App E2E` ... immer sichtbar, bei Nicht-Relevanz als No-op success
-apps/sva-studio-react/**
+`App E2E / App E2E` bleibt eigenständige Main-/Staging-Release-Evidenz
+name: App E2E
 ```
 
 Failure:
 
-- Konditionale E2E-Regel fehlt
-- Referenzpfad für App-Änderungen fehlt
-  Frequency: per\_PR
+- E2E-Release-Abgrenzung fehlt
+- Eigenständiger App-E2E-Workflow fehlt
+
+Frequency: per\_PR
 
 ***
 
@@ -280,7 +289,8 @@ Failure:
 
 - Allgemeines Minimum von 1 fehlt
 - Kritische Pfade mit 2 Approvals fehlen
-  Frequency: per\_PR
+
+Frequency: per\_PR
 
 ***
 
@@ -306,7 +316,8 @@ Failure:
 
 - Ein Aktivierungskriterium fehlt
 - Numerische Trigger nicht klar angegeben
-  Frequency: daily
+
+Frequency: daily
 
 ***
 
@@ -330,7 +341,8 @@ Failure:
 
 - Kein globaler Fallback-Owner vorhanden
 - Fallback verweist nicht auf `@sva-studio/maintainers`
-  Frequency: weekly
+
+Frequency: weekly
 
 ***
 
@@ -356,7 +368,8 @@ Failure:
 
 - Kritischer Pfad ohne Team-Zuordnung
 - Owner-Zuweisung ist leer oder unvollständig
-  Frequency: weekly
+
+Frequency: weekly
 
 ***
 
@@ -383,7 +396,8 @@ Failure:
 
 - Eine Schutzoption fehlt
 - Schutzoption ist nicht als verbindlich markiert
-  Frequency: per\_PR
+
+Frequency: per\_PR
 
 ***
 
@@ -400,13 +414,13 @@ gh api repos/smart-village-solutions/sva-studio/branches/main/protection | jq -r
 Expected:
 
 ```
-App E2E / App E2E
-Runtime Gates / Complexity
-Runtime Gates / Coverage
-Runtime Gates / PR Integration
-Lint / lint
-Types / types
-Unit / unit
+Complexity
+Coverage
+File Placement
+Lint
+PR Integration
+Types
+Unit
 ```
 
 Failure:
@@ -414,7 +428,8 @@ Failure:
 - Einer der dokumentierten Required Checks fehlt
 - Kontextliste ist `null`
 - Zusätzliche, nicht freigegebene Gate-Namen sind als required gesetzt
-  Frequency: per\_PR
+
+Frequency: per\_PR
 
 ***
 
@@ -441,7 +456,8 @@ Failure:
 
 - P0/P1-Begrenzung fehlt
 - Audit-Felder sind unvollständig
-  Frequency: per\_PR
+
+Frequency: per\_PR
 
 ***
 
@@ -467,7 +483,8 @@ Failure:
 
 - Eines der drei Events fehlt
 - Event ist keinem eindeutigen Lifecycle-Schritt zugeordnet
-  Frequency: per\_PR
+
+Frequency: per\_PR
 
 ***
 
@@ -494,7 +511,8 @@ Failure:
 
 - Einer der drei Veröffentlichungskanäle fehlt
 - Reihenfolge ist nicht definiert
-  Frequency: per\_PR
+
+Frequency: per\_PR
 
 ***
 
@@ -521,7 +539,8 @@ Failure:
 
 - Cleanup-SLA fehlt
 - Hard-TTL oder Inaktivitäts-TTL fehlt
-  Frequency: daily
+
+Frequency: daily
 
 ***
 
@@ -550,7 +569,8 @@ Failure:
 - Retry-Logik unvollständig
 - Eskalationslabel fehlt
 - Kein Zombie-Sweep dokumentiert
-  Frequency: daily
+
+Frequency: daily
 
 ***
 
@@ -575,7 +595,8 @@ Failure:
 
 - Active-Preview-Limit fehlt
 - Queue-Limit fehlt
-  Frequency: daily
+
+Frequency: daily
 
 ***
 
@@ -600,7 +621,8 @@ Failure:
 
 - Kein numerisches Priorisierungsbudget
 - Keine automatisierte Enforcement-Aktion
-  Frequency: weekly
+
+Frequency: weekly
 
 ***
 
@@ -627,7 +649,8 @@ Failure:
 - 7-Tage-Stale-Regel fehlt
 - 14-Tage-Destroy-Regel fehlt
 - Keep-Verlängerung nicht begrenzt
-  Frequency: daily
+
+Frequency: daily
 
 ***
 
@@ -652,7 +675,8 @@ Failure:
 
 - Retry-Strategie nicht vorhanden
 - Eskalations-SLA fehlt
-  Frequency: daily
+
+Frequency: daily
 
 ***
 
@@ -677,7 +701,8 @@ Failure:
 
 - Vercel nicht auf `github_secrets_only` festgelegt
 - Self-hosted nicht auf `vault_only` festgelegt
-  Frequency: per\_PR
+
+Frequency: per\_PR
 
 ***
 
@@ -703,7 +728,8 @@ Failure:
 
 - `forbidden: true` fehlt
 - Verbotene Fundorte nicht aufgelistet
-  Frequency: per\_PR
+
+Frequency: per\_PR
 
 ***
 
@@ -728,7 +754,8 @@ Failure:
 
 - Erlaubte Datenklassen unvollständig
 - 2h-Report-SLA fehlt
-  Frequency: per\_PR
+
+Frequency: per\_PR
 
 ***
 
@@ -756,7 +783,8 @@ Failure:
 - Owner nicht gesetzt
 - 60-Minuten-SLA fehlt
 - Pflichtaktionen unvollständig
-  Frequency: per\_PR
+
+Frequency: per\_PR
 
 ***
 
@@ -784,7 +812,8 @@ Failure:
 
 - Ketten-Schritt fehlt
 - 30-Minuten-SLA fehlt
-  Frequency: per\_PR
+
+Frequency: per\_PR
 
 ***
 
@@ -811,7 +840,8 @@ Failure:
 
 - Revert-first nicht als Default markiert
 - Forward-Fix-Bedingungen unvollständig
-  Frequency: per\_PR
+
+Frequency: per\_PR
 
 ***
 
@@ -835,7 +865,8 @@ Failure:
 
 - Anzahl KPI-Abschnitte ist ungleich 5
 - KPI-Überschriften sind nicht numerisch strukturiert
-  Frequency: weekly
+
+Frequency: weekly
 
 ***
 
@@ -859,7 +890,8 @@ Failure:
 
 - Trefferanzahl kleiner als 35
 - Mindestens ein Pflichtfeld fehlt in einer KPI-Sektion
-  Frequency: weekly
+
+Frequency: weekly
 
 ***
 
@@ -888,7 +920,8 @@ Failure:
 
 - Datenquelle außerhalb des freigegebenen Sets
 - Eine zentrale Datenquelle fehlt
-  Frequency: weekly
+
+Frequency: weekly
 
 ***
 
@@ -914,33 +947,35 @@ Failure:
 
 - Eine Eskalationsstufe fehlt
 - Eskalationszeiten sind nicht numerisch definiert
-  Frequency: daily
+
+Frequency: daily
 
 ***
 
 ### Check #35: CI-Quelle für Coverage-Gate entspricht Governance-Referenz
 
-Governance Source: T4/T10 - merge-review-gates.md + runtime-gates.yml
+Governance Source: T4/T10 - merge-review-gates.md + ci-gates-pr-shadow\.yml
 Tool: `bash`
 Command:
 
 ```bash
-grep -E "name: Runtime Gates|jobs:|coverage:" .github/workflows/runtime-gates.yml && grep -F "Workflow .github/workflows/runtime-gates.yml, Job \`coverage\`" docs/governance/merge-review-gates.md
+grep -E "name: CI Gates \(PR\)|jobs:|coverage-aggregate:" .github/workflows/ci-gates-pr-shadow.yml && grep -F 'Workflow `.github/workflows/ci-gates-pr-shadow.yml`, Job `coverage-aggregate`' docs/governance/merge-review-gates.md
 ```
 
 Expected:
 
 ```
-name: Runtime Gates
-coverage:
-Workflow .github/workflows/runtime-gates.yml, Job `coverage`
+name: CI Gates (PR)
+coverage-aggregate:
+Workflow `.github/workflows/ci-gates-pr-shadow.yml`, Job `coverage-aggregate`
 ```
 
 Failure:
 
 - Coverage-Job ist in Workflow nicht vorhanden
 - Governance-Referenz auf Workflow/Job fehlt
-  Frequency: per\_PR
+
+Frequency: per\_PR
 
 ***
 
@@ -967,7 +1002,8 @@ Failure:
 
 - Ein Pflichtcheck fehlt in der PR-Checkliste
 - Checkliste enthält keine file-placement-Validierung
-  Frequency: per\_PR
+
+Frequency: per\_PR
 
 ***
 

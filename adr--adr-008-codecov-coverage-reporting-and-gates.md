@@ -93,7 +93,9 @@ Die bindende Qualitätsentscheidung bleibt weiterhin bei der internen Governance
 ## Implementierung / Ausblick
 
 - [x] CI erzeugt Coverage-Reports via `pnpm test:coverage`/`pnpm nx affected --target=test:coverage`.
-- [x] Upload zu Codecov erfolgt in `.github/workflows/runtime-gates.yml`.
+- [x] Upload zu Codecov erfolgt je PR-/Main-Coverage-Lauf genau einmal in
+  `.github/workflows/ci-gates-pr-shadow.yml` beziehungsweise
+  `.github/workflows/ci-gates-main-shadow.yml`.
 - [x] Grundkonfiguration liegt in `codecov.yml`.
 - [x] Codecov-Statuschecks `project` und `patch` sind informational und dienen nur der Transparenz.
 - [x] Codecov-Flag-Scope ist auf Projekte mit echtem LCOV-Upload begrenzt; coverage-exempt Projekte bleiben ausgeschlossen.
@@ -117,7 +119,8 @@ Damit ist ein Exit ohne Änderungen an den Test-Targets oder den Governance-Rege
 
 **Links:**
 
-- [Coverage Workflow (Quellartefakt)](https://github.com/smart-village-solutions/sva-studio/blob/main/.github/workflows/runtime-gates.yml "Quellartefakt im Repository")
+- [PR-Coverage-Workflow (Quellartefakt)](https://github.com/smart-village-solutions/sva-studio/blob/main/.github/workflows/ci-gates-pr-shadow.yml "Quellartefakt im Repository")
+- [Main-/Nightly-Coverage-Workflow (Quellartefakt)](https://github.com/smart-village-solutions/sva-studio/blob/main/.github/workflows/ci-gates-main-shadow.yml "Quellartefakt im Repository")
 - [Codecov Konfiguration (Quellartefakt)](https://github.com/smart-village-solutions/sva-studio/blob/main/codecov.yml "Quellartefakt im Repository")
 - [Testing & Coverage Governance](development--testing-coverage)
 - [Dokumentations-Integritätsgate](development--dokumentations-integritaetsgate)

@@ -4,22 +4,21 @@
 
 ## Status and purpose
 
-This document is the English translation of the functionally approved draft
+This document is the English translation of the functionally approved contract
 for the initial exchange of data between SVA Studio and Smart Speech Flow
 (SSF). It provides a shared integration baseline for both applications. The
 [German version](api--ssf-studio-runtime-konfigurationsvertrag-v1) remains the
 authoritative repository document if the translations diverge.
 
-Before implementation, the existing OpenSpec changes must be aligned with and
-normatively updated to reflect this simplified contract.
+The normative implementation plan is maintained in the OpenSpec change
+`add-ssf-runtime-configuration-api`.
 
 The IAM and runtime boundary is established by
 [ADR-057](adr--adr-057-ssf-service-token-und-runtime-konfigurationsgrenze).
 
-The corresponding target boundaries are anchored in arc42 sections 3 through
-8\. An older SSF control-plane draft developed in parallel still proposed a
-two-stage authentication contract; it must be aligned with the simple
-service-token contract described here before implementation.
+The corresponding target boundaries are anchored in arc42 sections 3 through 8. The two-stage authentication contract from an older parallel SSF
+control-plane draft has been superseded by the simple service-token contract
+defined here.
 
 V1 covers:
 
@@ -28,6 +27,16 @@ V1 covers:
 - internal retrieval of the effective runtime configuration,
 - branding, languages, and tenant-specific explanatory content,
 - control over the storage and processing of conversation content.
+
+The first implementation slice lives in `packages/plugin-ssf/`. It contains
+the fixed Zod and OpenAPI schemas, product defaults, resolver, HTML policy,
+JCS revisions, domain read handler, migrations, and repositories for the
+separate SSF plugin database. The generic service-token verifier lives in
+`packages/auth-runtime/src/service-token.ts`; SSF-specific claim validation is
+implemented in `packages/auth-runtime/src/ssf-runtime-service-token.ts`.
+Production routing remains disabled by default until the pending plugin
+platform change supplies a service access type and the verified
+`authorizationRevision`.
 
 Analytics, conversation data, ClickHouse, support access, and an SSF-owned
 tenant administration capability are outside the scope of V1.
@@ -108,10 +117,7 @@ In addition to the standard OIDC claims, an SSF tenant token contains at least:
   "sub": "keycloak-user-id",
   "studio_instance_id": "01J...",
   "ssf_roles": ["tenant_admin"],
-  "ssf_permissions": [
-    "ssf.configuration.tenant.read",
-    "ssf.configuration.tenant.manage"
-  ],
+  "ssf_permissions": ["ssf.configuration.tenant.read", "ssf.configuration.tenant.manage"],
   "ssf_authorization_revision": "sha256:...",
   "preferred_username": "erika",
   "name": "Erika Muster",
@@ -411,18 +417,14 @@ transition. `configurationRevision` versions the content independently of
 - no ClickHouse, usage, cost, or reporting data is exchanged,
 - no direct database connection exists between Studio and SSF.
 
-## Details to define before implementation planning
+## Subsequent integration points
 
-The functional decisions have been made. The following technical details still
-need to be specified for the normative OpenSpec and implementation plan:
+The runtime configuration contract has been technically specified. The
+following items remain outside this first slice:
 
 - the complete initial catalog of remaining `ssf.*` permissions beyond the
   configuration actions fixed by this contract,
-- the concrete Keycloak client ID and audience,
-- the canonical serialization and hashing algorithm for
-  `configurationRevision`,
-- the concrete HTML sanitizer library and minimum hazardous-content rules,
-- the OpenAPI schema, including formats and maximum field sizes,
 - migration and removal criteria for `admin` and `customer`,
-- alignment of the simplified service-token contract with the runtime OpenSpec
-  work being developed in parallel once it is available on the shared branch.
+- revision-bound Keycloak permission projection,
+- final integration of the service endpoint into the generic plugin server
+  dispatcher and deployment profile.

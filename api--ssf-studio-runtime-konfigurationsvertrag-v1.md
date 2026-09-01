@@ -6,20 +6,19 @@ Englische Übersetzung: [Studio–SSF Runtime Configuration Contract V1](api--ss
 
 ## Status und Zweck
 
-Dieses Dokument beschreibt den fachlich freigegebenen Entwurf für den ersten
+Dieses Dokument beschreibt den fachlich freigegebenen Vertrag für den ersten
 Datenaustausch zwischen SVA Studio und Smart Speech Flow (SSF). Es dient als
-gemeinsame Integrationsgrundlage für beide Anwendungen. Vor einer Umsetzung
-müssen die bestehenden OpenSpec-Changes mit diesem vereinfachten Vertrag
-abgeglichen und normativ angepasst werden.
+gemeinsame Integrationsgrundlage für beide Anwendungen. Die normative
+Implementierungsplanung liegt im OpenSpec-Change
+`add-ssf-runtime-configuration-api`.
 
 Die IAM- und Runtime-Grenze ist in
 [ADR-057](adr--adr-057-ssf-service-token-und-runtime-konfigurationsgrenze)
 entschieden.
 
 Die zugehörigen Zielgrenzen sind in den arc42-Abschnitten 3 bis 8 verankert.
-Eine ältere, parallel entwickelte SSF-Control-Plane-Ausarbeitung sah noch einen
-zweistufigen Authentifizierungsvertrag vor; vor der Umsetzung muss sie an den
-hier beschriebenen einfachen Service-Token-Vertrag angeglichen werden.
+Der früher parallel beschriebene zweistufige Authentifizierungsvertrag ist durch
+den hier festgelegten einfachen Service-Token-Vertrag abgelöst.
 
 V1 umfasst:
 
@@ -28,6 +27,16 @@ V1 umfasst:
 - den internen Abruf der effektiven Runtime-Konfiguration,
 - Branding, Sprachen und mandantenabhängige Erklärtexte,
 - die Steuerung der Speicherung und Verarbeitung von Gesprächsinhalten.
+
+Der erste Implementierungsslice liegt in `packages/plugin-ssf/`. Er enthält
+das feste Zod- und OpenAPI-Schema, Produktdefaults, Resolver, HTML-Policy,
+JCS-Revisionen, den fachlichen Read-Handler sowie Migrationen und Repositories
+für die getrennte SSF-Plugin-Datenbank. Der generische Service-Token-Verifier
+liegt in `packages/auth-runtime/src/service-token.ts`; die SSF-spezifische
+Claim-Prüfung in `packages/auth-runtime/src/ssf-runtime-service-token.ts`.
+Produktives Routing bleibt standardmäßig deaktiviert, bis der offene
+Plugin-Plattform-Change einen Service-Zugriffstyp und die verifizierte
+`authorizationRevision` bereitstellt.
 
 Auswertungen, Gesprächsdaten, ClickHouse, Supportzugriffe und eine
 SSF-seitige Mandantenverwaltung sind nicht Bestandteil von V1.
@@ -109,10 +118,7 @@ Ein Tenant-Token für SSF enthält neben den üblichen OIDC-Claims mindestens:
   "sub": "keycloak-user-id",
   "studio_instance_id": "01J...",
   "ssf_roles": ["tenant_admin"],
-  "ssf_permissions": [
-    "ssf.configuration.tenant.read",
-    "ssf.configuration.tenant.manage"
-  ],
+  "ssf_permissions": ["ssf.configuration.tenant.read", "ssf.configuration.tenant.manage"],
   "ssf_authorization_revision": "sha256:...",
   "preferred_username": "erika",
   "name": "Erika Muster",
@@ -417,19 +423,14 @@ ist unabhängig von `contractVersion`.
 - keine ClickHouse-, Nutzungs-, Kosten- oder Reportingdaten,
 - keine direkte Datenbankverbindung zwischen Studio und SSF.
 
-## Vor der Implementierungsplanung noch zu konkretisieren
+## Nachgelagerte Integrationspunkte
 
-Die fachlichen Entscheidungen sind getroffen. Für die normative OpenSpec- und
-Implementierungsplanung bleiben folgende technische Konkretisierungen:
+Der Runtime-Konfigurationsvertrag ist technisch konkretisiert. Außerhalb dieses
+ersten Slices verbleiben:
 
 - vollständiger initialer Katalog der übrigen `ssf.*`-Permissions außerhalb
   der hier festgelegten Konfigurations-Actions,
-- konkrete Keycloak-Client-ID und Audience,
-- kanonisches Serialisierungs- und Hashverfahren für
-  `configurationRevision`,
-- konkrete HTML-Sanitizer-Bibliothek und minimale Gefahrenregeln,
-- OpenAPI-Schema einschließlich Formaten und maximalen Feldgrößen,
 - Übergangs- und Entfernungskriterien für `admin` und `customer`,
-- Abgleich des vereinfachten Service-Token-Vertrags mit der parallel
-  entwickelten Runtime-OpenSpec-Ausarbeitung, sobald diese auf dem gemeinsamen
-  Branch verfügbar ist.
+- die revisionsgebundene Keycloak-Permission-Projektion,
+- die endgültige Einbindung des Service-Endpunkts in den generischen
+  Plugin-Server-Dispatcher und das Deployment-Profil.

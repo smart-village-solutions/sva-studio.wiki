@@ -64,6 +64,7 @@ Neue implementierungsnahe Dokumentation wird hier abgelegt. Betriebsanleitungen 
 - [Lokale Bearbeitung des Projektberichts](development--project-report-lokale-bearbeitung)
 - [QS-Mindeststandard](development--qs-mindeststandard-sva-studio)
 - [Review-Agent-Governance](development--review-agent-governance)
+- [System-Assurance für risikoreiche Großvorhaben](development--system-assurance)
 - [SonarCloud Security Hotspots](development--sonarcloud-security-hotspots)
 - [Stagehand Admin Exploration](development--stagehand-admin-exploration)
 

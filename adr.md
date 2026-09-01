@@ -97,6 +97,7 @@ Architecture Decision Records dokumentieren **wichtige technische Entscheidungen
 | 053 | [Layout-Shell mit Skeleton-Bereichen](adr--adr-053-layout-shell-skeleton-architecture)                                                                                        | ✅      | 2026-02-25         | Frontend / Layout                 |
 | 054 | [Kontrollierter Inhabertransfer für Inhalte](adr--adr-054-kontrollierter-inhabertransfer-fuer-inhalte)                                                                        | ✅      | 2026-08-27         | IAM / Content / Mainserver        |
 | 055 | [Waste-Mainserver-Abgleichsstatus über Quellrevision](adr--adr-055-waste-mainserver-abgleichsstatus-ueber-quellrevision)                                                      | ✅      | 2026-08-27         | Waste / Integration / Runtime     |
+| 057 | [SSF-Service-Token und Runtime-Konfigurationsgrenze](adr--adr-057-ssf-service-token-und-runtime-konfigurationsgrenze)                                                         | ✅      | 2026-09-01         | SSF / IAM / Plugins / Runtime     |
 
 ### Kanonischer Ablageort
 

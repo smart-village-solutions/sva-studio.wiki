@@ -59,6 +59,7 @@ mit Bezug auf die arc42-Abschnitte.
 - [ADR-052 Create-Policy, Read-Scope und Bestandsprincipal trennen](adr--adr-052-create-policy-read-scope-und-bestandsprincipal)
 - [ADR-055 Waste-Mainserver-Abgleichsstatus über Quellrevision](adr--adr-055-waste-mainserver-abgleichsstatus-ueber-quellrevision)
 - [ADR-057 SSF-Service-Token und Runtime-Konfigurationsgrenze](adr--adr-057-ssf-service-token-und-runtime-konfigurationsgrenze)
+- [ADR-059 Administrative Keycloak-Realm-Rollenzuweisungen](adr--adr-059-administrative-keycloak-realm-rollenzuweisungen)
 
 ### Zuordnung zu arc42-Abschnitten
 
@@ -90,6 +91,7 @@ mit Bezug auf die arc42-Abschnitte.
 - Abschnitt 03/04/05/06/08 (Kontext/Strategie/Bausteine/Laufzeit/Querschnitt): ADR-021
 - Abschnitt 05/06/08/09 (Bausteine/Laufzeit/Querschnitt/Entscheidungen): ADR-055
 - Abschnitt 03/04/05/06/07/08/09 (Kontext/Strategie/Bausteine/Laufzeit/Verteilung/Querschnitt/Entscheidungen): ADR-057
+- Abschnitt 04/05/06/08/09/10/11 (Strategie/Bausteine/Laufzeit/Querschnitt/Entscheidungen/Qualität/Risiken): ADR-059
 
 ### Zuordnung Swarm-Deployment-ADRs
 

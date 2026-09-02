@@ -100,6 +100,7 @@ Architecture Decision Records dokumentieren **wichtige technische Entscheidungen
 | 056 | [Extension-Tiers und scopegebundene Plugin-Beiträge](adr--adr-056-extension-tiers-und-scopegebundene-plugin-beitraege)                                                        | ✅      | 2026-08-30         | Plugins / IAM / Plattform         |
 | 057 | [SSF-Service-Token und Runtime-Konfigurationsgrenze](adr--adr-057-ssf-service-token-und-runtime-konfigurationsgrenze)                                                         | ✅      | 2026-09-01         | SSF / IAM / Plugins / Runtime     |
 | 058 | [Generischer Plugin-Tenant-Lifecycle und Readiness-Gate](adr--adr-058-generischer-plugin-tenant-lifecycle-und-readiness-gate)                                                 | ✅      | 2026-08-30         | Plugins / Runtime / IAM           |
+| 059 | [Administrative Keycloak-Realm-Rollenzuweisungen](adr--adr-059-administrative-keycloak-realm-rollenzuweisungen)                                                               | ✅      | 2026-09-02         | IAM / Keycloak / Authorization    |
 
 ### Kanonischer Ablageort
 

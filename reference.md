@@ -2,6 +2,8 @@
 
 # Referenz
 
+- [Keycloak-Rollenzuweisungen in der Benutzerverwaltung](reference--keycloak-rollenzuweisungen)
+
 ## Bereichsvertrag
 
 | Merkmal        | Festlegung                                                                                                                                                                                                                                                            |

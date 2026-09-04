@@ -44,6 +44,7 @@ Der einzige normative Bedienablauf für Studio-Rollouts nach Dev, Staging und Pr
 - [Session-Analyse](architecture--session-management-analysis)
 - [IAM-Service-Architektur](architecture--iam-service-architektur)
 - [IAM-Autorisierungsmodell: Zielbild](architecture--iam-autorisierungsmodell-zielbild)
+- [Keycloak-Serviceidentitäten und Berechtigungen: Zielbild](architecture--keycloak-serviceidentitaeten-und-berechtigungen)
 - [IAM-Datenklassifizierung](architecture--iam-datenklassifizierung)
 - [Datenbankschema-Übersicht](development--studio-db-schema)
 - [Datenbankschema-Snapshot (Soll-Stand) (Quellartefakt)](https://github.com/smart-village-solutions/sva-studio/blob/main/docs/development/studio-db-schema-final.sql "Quellartefakt im Repository")

@@ -106,6 +106,11 @@ Konvergenznachweis der SSF-IAM-Projektion:
 - getrennte NOLOGIN-Rollen für Migration, Root-Verwaltung und
   tenantgebundene Runtime-Zugriffe.
 
+Die generische Instanz-Registry speichert in `iam.instances.time_zone` die
+Tenant-Zeitzone. Bestehende und zunächst nicht individuell konfigurierte
+Instanzen verwenden `Europe/Berlin`; Runtime-Verbraucher validieren den Wert
+zusätzlich als IANA-Zeitzone.
+
 Gesprächsinhalte, Einwilligungen, Sessions und ClickHouse-Auswertungen gehören
 nicht in diese Datenbank. Der zentrale Snapshot
 [`studio-db-schema-final.sql` (Quellartefakt)](https://github.com/smart-village-solutions/sva-studio/blob/main/docs/development/studio-db-schema-final.sql "Quellartefakt im Repository") wurde für diesen

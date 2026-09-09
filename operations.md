@@ -17,6 +17,7 @@ Die Dokumente unterscheiden bewusst zwischen Überblick, technischer Infrastrukt
 ## Aktuelle betriebliche Einstiege
 
 - [Kanonischer Studio-Rollout](guides--studio-rollout-process)
+- [Studio-Branding je Server-Umgebung](operations--studio-branding)
 - [Deployment-Übersicht](operations--deployment-overview)
 - [Swarm-Runbook](operations--swarm-deployment-runbook)
 - [Incident Response](operations--incident-response)

@@ -87,3 +87,7 @@ Die vollständige Alt-/Neu-Pfadzuordnung steht im [Migrationsnachweis](governanc
 ## Benachbarte Bereiche
 
 [Dokumentationsübersicht](dokumentation) · [Betrieb](operations) · [Referenz](reference) · [Governance](governance) · [Architektur](architecture)
+
+## Gemeinsame Formularbausteine
+
+- [Datumseingabe mit Tastatur und Kalender](development--datumseingabe)

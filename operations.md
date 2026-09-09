@@ -17,6 +17,7 @@ Die Dokumente unterscheiden bewusst zwischen Überblick, technischer Infrastrukt
 ## Aktuelle betriebliche Einstiege
 
 - [Kanonischer Studio-Rollout](guides--studio-rollout-process)
+- [Eigenständige Studio-/SSF-Host-Zuordnung](operations--ssf-standalone-hosts)
 - [Studio-Branding je Server-Umgebung](operations--studio-branding)
 - [Deployment-Übersicht](operations--deployment-overview)
 - [Swarm-Runbook](operations--swarm-deployment-runbook)

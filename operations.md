@@ -39,6 +39,7 @@ Die Dokumente unterscheiden bewusst zwischen Überblick, technischer Infrastrukt
 - [Instanzverwaltung als Keycloak-Control-Plane](operations--instance-keycloak-provisioning)
 - [Keycloak-Sonderrollen-Sync und Reconcile](operations--keycloak-rollen-sync-runbook)
 - [Keycloak Service-Account Setup für IAM](operations--keycloak-service-account-setup-iam)
+- [Keycloak-Reverse-Proxy und sicherer Cookie-Kontext](operations--keycloak-reverse-proxy-secure-context)
 - [SSF-Runtime-Service-Identität](operations--ssf-runtime-service-identitaet)
 - [Keycloak-Tenant-Realm-Bootstrap](operations--keycloak-tenant-realm-bootstrap)
 - [Public-Waste-Web-Release](operations--public-waste-web-release-runbook)

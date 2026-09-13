@@ -103,6 +103,7 @@ Architecture Decision Records dokumentieren **wichtige technische Entscheidungen
 | 059 | [Administrative Keycloak-Realm-Rollenzuweisungen](adr--adr-059-administrative-keycloak-realm-rollenzuweisungen)                                                               | ✅      | 2026-09-02         | IAM / Keycloak / Authorization    |
 | 060 | [Keycloak-Serviceidentitäten und Doctor-Evidenz trennen](adr--adr-060-keycloak-serviceidentitaeten-und-doctor-evidenz)                                                        | ✅      | 2026-09-02         | IAM / Keycloak / Diagnose         |
 | 061 | [Instanzgebundene Keycloak-Provisioning-Ownership und -Serialisierung](adr--adr-061-instanzgebundene-keycloak-provisioning-ownership-und-serialisierung)                      | ✅      | 2026-09-11         | IAM / Keycloak / Provisioning     |
+| 062 | [Kasseler Mandanten-Provisionierung mit Traefik File Provider](adr--adr-062-kasseler-mandanten-provisionierung-mit-traefik-file-provider)                                     | ⏳      | 2026-09-12         | Provisioning / Traefik / SSF      |
 
 ### Kanonischer Ablageort
 

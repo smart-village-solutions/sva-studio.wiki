@@ -62,6 +62,7 @@ mit Bezug auf die arc42-Abschnitte.
 - [ADR-059 Administrative Keycloak-Realm-Rollenzuweisungen](adr--adr-059-administrative-keycloak-realm-rollenzuweisungen)
 - [ADR-060 Keycloak-Serviceidentitäten und Doctor-Evidenz trennen](adr--adr-060-keycloak-serviceidentitaeten-und-doctor-evidenz)
 - [ADR-061 Instanzgebundene Keycloak-Provisioning-Ownership und -Serialisierung](adr--adr-061-instanzgebundene-keycloak-provisioning-ownership-und-serialisierung)
+- [ADR-063 Fleet-Reconcile-Ownership und begrenzte Retry-Semantik](adr--adr-063-fleet-reconcile-ownership-und-begrenzte-retry-semantik)
 
 ### Zuordnung zu arc42-Abschnitten
 
@@ -647,3 +648,15 @@ schmalen Traefik-File-Provider-Adapter. Der reguläre Studio-Rollout und die
 allgemeine Ingress-Architektur bleiben unverändert. Prozessübergreifende
 Plugin-Verträge werden über den Lauf-Snapshot statt über globale
 In-Memory-Registries transportiert.
+
+### Fortschreibung 2026-09: Fleet-Reconcile-Ownership und begrenzte Retry-Semantik
+
+[ADR-063](adr--adr-063-fleet-reconcile-ownership-und-begrenzte-retry-semantik)
+legt den App-Prozess mit `default`-Lane als alleinigen Standard-Owner des
+Aktivierungsrichtlinien-Fleet-Reconcile und seiner prozesslokalen Metriken fest.
+Retrybare und degradierte Fehler behalten begrenzte Codes; gemischte Läufe
+verwenden den kürzeren Retry-Takt und unerwartete Abbrüche bleiben fail-closed.
+
+Zuordnung:
+
+- Abschnitt 04/05/06/08/09: ADR-063

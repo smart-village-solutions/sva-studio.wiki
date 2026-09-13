@@ -88,8 +88,10 @@ oder Secret auszugeben:
 
 Für das [Login-Mandantenverzeichnis](api--ssf-admin-login-mandanten-v1)
 den neuen Endpoint ohne Tenant-Header mit derselben Service-Identität aufrufen
-und `200` mit `tenants` prüfen. Dieser Abruf filtert nur den Registry-Status
-`active`; er benötigt weder SSF-Plugin-Datenbank noch IAM-Projektionsrevision.
+und `200` mit `tenants` prüfen. Dieser Abruf verlangt den Registry-Status
+`active` und verifiziert zusätzlich die vollständige SSF-Login-Bereitschaft:
+Tenant-Grunddatensatz, Client-Verträge und bestätigte IAM-Projektionsrevision.
+Die Voraussetzungen werden vom Lifecycle vor der Veröffentlichung hergestellt.
 
 Die Freigabe des Runtime-Konfigurationsabrufs bleibt blockiert, solange SSF-Plugin-Datenbank, Tenant,
 Plugin-Aktivierung oder bestätigte IAM-Projektionsrevision nicht bereit sind.

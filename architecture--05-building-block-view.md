@@ -942,7 +942,8 @@ Details stehen unter [Kontextbezogene Anwenderdokumentation](architecture--conte
   zusätzlich das hostseitige Mandantenverzeichnis
   `/internal/plugins/ssf/v1/admin-login-tenants`. Es liegt vor Plugin-Bootstrap
   und Plugin-Dispatcher, liest ausschließlich aktive Registry-Einträge und
-  veröffentlicht nur ID, öffentliche Bezeichnung und Realm. Der Zugriff
+  veröffentlicht nur ID, öffentliche Bezeichnung, Realm und die aus dem
+  kanonischen `primaryHostname` gebildete Tenant-Studio-URL. Der Zugriff
   erfordert die Service-Action `ssf.admin-login-directory.read`.
 - SSF konsumiert nur die aufgelöste Antwort. Es kennt keine Override-Herkunft,
   greift nicht auf Studio-Datenbanken zu und hält keine persistente Kopie der

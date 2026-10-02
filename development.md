@@ -66,7 +66,7 @@ Neue implementierungsnahe Dokumentation wird hier abgelegt. Betriebsanleitungen 
 - [Review-Agent-Governance](development--review-agent-governance)
 - [System-Assurance für risikoreiche Großvorhaben](development--system-assurance)
 - [SonarCloud Security Hotspots](development--sonarcloud-security-hotspots)
-- [Stagehand Admin Exploration](development--stagehand-admin-exploration)
+- [IAM-Admin-Exploration](development--admin-exploration)
 
 ## Migrierte Anleitungen und lokale Setups
 

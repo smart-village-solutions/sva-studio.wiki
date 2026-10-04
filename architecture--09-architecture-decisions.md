@@ -64,6 +64,7 @@ mit Bezug auf die arc42-Abschnitte.
 - [ADR-061 Instanzgebundene Keycloak-Provisioning-Ownership und -Serialisierung](adr--adr-061-instanzgebundene-keycloak-provisioning-ownership-und-serialisierung)
 - [ADR-063 Fleet-Reconcile-Ownership und begrenzte Retry-Semantik](adr--adr-063-fleet-reconcile-ownership-und-begrenzte-retry-semantik)
 - [ADR-064 Serverseitige Keycloak-Realm-Baseline](adr--adr-064-serverseitige-keycloak-realm-baseline)
+- [ADR-065 Mainserver-Projektionsabgleich über Scope-Grenzen](adr--adr-065-mainserver-projektionsabgleich-ueber-scope-grenzen)
 
 ### Zuordnung zu arc42-Abschnitten
 

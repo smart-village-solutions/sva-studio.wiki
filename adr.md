@@ -106,6 +106,7 @@ Architecture Decision Records dokumentieren **wichtige technische Entscheidungen
 | 062 | [Kasseler Mandanten-Provisionierung mit Traefik File Provider](adr--adr-062-kasseler-mandanten-provisionierung-mit-traefik-file-provider)                                     | ⏳      | 2026-09-12         | Provisioning / Traefik / SSF      |
 | 063 | [Fleet-Reconcile-Ownership und begrenzte Retry-Semantik](adr--adr-063-fleet-reconcile-ownership-und-begrenzte-retry-semantik)                                                 | 📋     | 2026-09-13         | Plugins / IAM / Observability     |
 | 064 | [Serverseitige Keycloak-Realm-Baseline](adr--adr-064-serverseitige-keycloak-realm-baseline)                                                                                   | ✅      | 2026-09-15         | IAM / Keycloak / Provisioning     |
+| 065 | [Mainserver-Projektionsabgleich über Scope-Grenzen](adr--adr-065-mainserver-projektionsabgleich-ueber-scope-grenzen)                                                          | ✅      | 2026-10-02         | Content / IAM / Projektion        |
 
 ### Kanonischer Ablageort
 

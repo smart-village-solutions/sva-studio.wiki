@@ -65,40 +65,74 @@ mit Bezug auf die arc42-Abschnitte.
 - [ADR-063 Fleet-Reconcile-Ownership und begrenzte Retry-Semantik](adr--adr-063-fleet-reconcile-ownership-und-begrenzte-retry-semantik)
 - [ADR-064 Serverseitige Keycloak-Realm-Baseline](adr--adr-064-serverseitige-keycloak-realm-baseline)
 - [ADR-065 Mainserver-Projektionsabgleich über Scope-Grenzen](adr--adr-065-mainserver-projektionsabgleich-ueber-scope-grenzen)
+- [ADR-066 Versionierte Studio-Releases und Prod-basierte Hotfix-Linie (vorgeschlagen)](adr--adr-066-versionierte-studio-releases-und-hotfix-linie)
 
 ### Zuordnung zu arc42-Abschnitten
 
+- Abschnitt 04/07/09/10/11 (Release-Linien, Staging-Wechsel, Qualität und Risiko): ADR-066 (vorgeschlagen)
+
 - Abschnitt 03/05/08 (Kontext/Bausteine/Querschnitt): ADR-009, ADR-011
+
 - Abschnitt 08/10/11 (Querschnitt/Qualität/Risiken): ADR-010
+
 - Abschnitt 06/08/10 (Laufzeit/Querschnitt/Qualität): ADR-012, ADR-013, ADR-014
+
 - Abschnitt 08/10 (Querschnitt/Qualität): ADR-015
+
 - Abschnitt 05/06/07/08 (Bausteine/Laufzeit/Deployment/Querschnitt): ADR-016
+
 - Abschnitt 04/05/06/08/10/11 (Strategie/Bausteine/Laufzeit/Querschnitt/Qualität/Risiken): ADR-017
+
 - Abschnitt 04/05/06/08/10/11 (Strategie/Bausteine/Laufzeit/Querschnitt/Qualität/Risiken): ADR-018
+
 - Abschnitt 04/05/06/07/08/10/11 (Serviceidentitäten, Doctor-Evidenz und Least Privilege): ADR-060
+
 - Abschnitt 04/05/06/08/09/10/11 (Provisioning-Ownership, Serialisierung und Recovery): ADR-061
+
 - Abschnitt 05/06/08/09/10/11 (Realm-Baseline, Secret-Grenze und Compensation): ADR-064
+
 - Abschnitt 04/06/08/09/10/11 (Strategie/Laufzeit/Querschnitt/Entscheidungen/Qualität/Risiken): ADR-023
+
 - Abschnitt 04/05/06/08/10/11 (Strategie/Bausteine/Laufzeit/Querschnitt/Qualität/Risiken): ADR-022, ADR-024, ADR-025, ADR-026, ADR-027, ADR-028
+
 - Abschnitt 03/05/06/08/09/10/11 (Kontext/Bausteine/Laufzeit/Querschnitt/Entscheidungen/Qualität/Risiken): ADR-051
+
 - Abschnitt 04/07/08/09/10/11 (Strategie/Deployment/Querschnitt/Entscheidungen/Qualität/Risiken): ADR-029
+
 - Abschnitt 04/05/06/07/08/09/10/11 (Strategie/Bausteine/Laufzeit/Deployment/Querschnitt/Entscheidungen/Qualität/Risiken): ADR-030
+
 - Abschnitt 04/05/06/08/09/10/11 (Strategie/Bausteine/Laufzeit/Querschnitt/Entscheidungen/Qualität/Risiken): ADR-033
+
 - Abschnitt 04/05/06/08/09/11 (Strategie/Bausteine/Laufzeit/Querschnitt/Entscheidungen/Risiken): ADR-032
+
 - Abschnitt 04/05/06/08/09/11/12 (Strategie/Bausteine/Laufzeit/Querschnitt/Entscheidungen/Risiken/Glossar): ADR-034
+
 - Abschnitt 04/05/06/08/09/10/11 (Strategie/Bausteine/Laufzeit/Querschnitt/Entscheidungen/Qualität/Risiken): ADR-035
+
 - Abschnitt 04/05/06/08/09/10/11 (Strategie/Bausteine/Laufzeit/Querschnitt/Entscheidungen/Qualität/Risiken): ADR-036
+
 - Abschnitt 04/05/06/08/09/10/11/12 (Strategie/Bausteine/Laufzeit/Querschnitt/Entscheidungen/Qualität/Risiken/Glossar): ADR-038
+
 - Abschnitt 03/04/05/06/07/08/09/10/11 (Kontext/Strategie/Bausteine/Laufzeit/Deployment/Querschnitt/Entscheidungen/Qualität/Risiken): ADR-039
+
 - Abschnitt 04/05/06/07/08/09/10/11 (Strategie/Bausteine/Laufzeit/Deployment/Querschnitt/Entscheidungen/Qualität/Risiken): ADR-040
+
 - Abschnitt 04/05/06/07/08/09/10/11 (Strategie/Bausteine/Laufzeit/Deployment/Querschnitt/Entscheidungen/Qualität/Risiken): ADR-041
+
 - Abschnitt 05/08/09/10 (Bausteine/Querschnitt/Entscheidungen/Qualität): ADR-043, ADR-044
+
 - Abschnitt 04/05/06/08/09/10/11/12 (Strategie/Bausteine/Laufzeit/Querschnitt/Entscheidungen/Qualität/Risiken/Glossar): ADR-045, superseded durch ADR-052
+
 - Abschnitt 05/06/08/09 (Bausteine/Laufzeit/Querschnitt/Entscheidungen): ADR-052
+
 - Abschnitt 04/05/06/08/09/10/11 (Strategie/Bausteine/Laufzeit/Querschnitt/Entscheidungen/Qualität/Risiken): ADR-046
+
 - Abschnitt 03/04/05/06/08 (Kontext/Strategie/Bausteine/Laufzeit/Querschnitt): ADR-021
+
 - Abschnitt 05/06/08/09 (Bausteine/Laufzeit/Querschnitt/Entscheidungen): ADR-055
+
 - Abschnitt 03/04/05/06/07/08/09 (Kontext/Strategie/Bausteine/Laufzeit/Verteilung/Querschnitt/Entscheidungen): ADR-057
+
 - Abschnitt 04/05/06/08/09/10/11 (Strategie/Bausteine/Laufzeit/Querschnitt/Entscheidungen/Qualität/Risiken): ADR-059
 
 ### Zuordnung Swarm-Deployment-ADRs

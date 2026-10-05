@@ -1426,9 +1426,14 @@ Ein angegebener Fremd-Instanzparameter wird abgewiesen.
 4. Unmittelbar vor Create-Einladung und Resend liest der Tenant-Admin-Client
    E-Mail-Theme und Realmtexte. Bei Abweichung setzt er `emailTheme = sva-kern2`
    und schreibt ausschließlich die drei verwalteten deutschen Werte.
-5. Erst ein exakter Readback erlaubt `execute-actions-email` mit
-   `UPDATE_PASSWORD`. Keycloak erzeugt und versendet den signierten,
-   zeitlich begrenzten Link.
+5. Die Auth-Runtime wählt aus dem am Account gespeicherten
+   Einladungszweck das Client-/Redirect-Paar. Für `studio` bleibt der
+   Instanz-Callback erhalten. Für `ssf` muss der `ssf-frontend`-Client im
+   zugeordneten Realm bereit sein; dann gilt exakt die installationsseitige
+   HTTPS-URI `/login`. Beim Resend wird derselbe gespeicherte Zweck gelesen.
+6. Erst ein exakter Readback der E-Mail-Werte und ein gültiges Ziel erlauben
+   `execute-actions-email` mit `UPDATE_PASSWORD`. Keycloak erzeugt und
+   versendet den signierten, zeitlich begrenzten Link.
 
 Fehlerpfad:
 
@@ -1436,6 +1441,8 @@ Fehlerpfad:
   lädt den aktuellen Stand neu.
 - Ein Keycloak-Write-, Readback- oder Verbindungsfehler stoppt ausschließlich
   die konkrete E-Mail. Ein bereits angelegter Account bleibt bestehen.
+- Fehlende oder ungültige SSF-Client-Konfiguration stoppt den Versand vor
+  `execute-actions-email` und liefert einen sichtbaren Einladungsfehler.
 - Es gibt keinen globalen Projektionsstatus, keinen Fan-out beim Speichern und
   keinen separaten Retry-Workflow; der nächste Versand stellt erneut
   idempotent sicher.

@@ -65,11 +65,11 @@ mit Bezug auf die arc42-Abschnitte.
 - [ADR-063 Fleet-Reconcile-Ownership und begrenzte Retry-Semantik](adr--adr-063-fleet-reconcile-ownership-und-begrenzte-retry-semantik)
 - [ADR-064 Serverseitige Keycloak-Realm-Baseline](adr--adr-064-serverseitige-keycloak-realm-baseline)
 - [ADR-065 Mainserver-Projektionsabgleich über Scope-Grenzen](adr--adr-065-mainserver-projektionsabgleich-ueber-scope-grenzen)
-- [ADR-066 Versionierte Studio-Releases und Prod-basierte Hotfix-Linie (vorgeschlagen)](adr--adr-066-versionierte-studio-releases-und-hotfix-linie)
+- [ADR-066 Versionierte Studio-Releases und Prod-basierte Hotfix-Linie](adr--adr-066-versionierte-studio-releases-und-hotfix-linie)
 
 ### Zuordnung zu arc42-Abschnitten
 
-- Abschnitt 04/07/09/10/11 (Release-Linien, Staging-Wechsel, Qualität und Risiko): ADR-066 (vorgeschlagen)
+- Abschnitt 04/07/09/10/11 (Release-Linien, Staging-Wechsel, Qualität und Risiko): ADR-066
 
 - Abschnitt 03/05/08 (Kontext/Bausteine/Querschnitt): ADR-009, ADR-011
 

@@ -35,6 +35,13 @@ Der fachlich freigegebene Integrationsentwurf für SSF ist im [Studio–SSF-Vert
 
 Das [SSF-Login-Mandantenverzeichnis V1](api--ssf-admin-login-mandanten-v1) liefert aktive Mandanten mit ID, Bezeichnung, Realm und Tenant-Studio-URL für den SSF-eigenen Login.
 
+Das SSF-V2-Zielbild beschreibt zwei neue Endpunkte:
+[Installationsinhalte vor der Mandantenauswahl (Quellartefakt)](https://github.com/smart-village-solutions/sva-studio/blob/main/docs/api/ssf-installation-content-v2.schema.json "Quellartefakt im Repository")
+mit [Beispiel (Quellartefakt)](https://github.com/smart-village-solutions/sva-studio/blob/main/docs/api/ssf-installation-content-v2.example.json "Quellartefakt im Repository") und
+[mandantenbezogene Runtime-Konfiguration (Quellartefakt)](https://github.com/smart-village-solutions/sva-studio/blob/main/docs/api/ssf-runtime-configuration-v2.schema.json "Quellartefakt im Repository")
+mit [Beispiel (Quellartefakt)](https://github.com/smart-village-solutions/sva-studio/blob/main/docs/api/ssf-runtime-configuration-v2.example.json "Quellartefakt im Repository").
+Die Umsetzung folgt separat; V1 bleibt bis zur Umstellung von SSF bestehen.
+
 Die kontrollierte Inhaltsmigration ist im [Migrationsnachweis](governance--dokumentationsmigration) dokumentiert. Unter `docs/guides/` verbleibt ausschließlich der [kanonische Studio-Rollout](guides--studio-rollout-process) als stabiler Kompatibilitätsanker und einzige verbindliche Bedienanleitung für reguläre Rollouts nach Dev, Staging und Production.
 
 ## Nicht Teil der aktuellen Wissensbasis

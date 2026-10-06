@@ -42,6 +42,7 @@ Neue implementierungsnahe Dokumentation wird hier abgelegt. Betriebsanleitungen 
 
 ## Studio-UI und Interaktionsverträge
 
+- [SSF-V2-Inhaltsverwaltung: UI-Entwurf](development--ssf-v2-inhaltsverwaltung-ui)
 - [Action Feedback](development--action-feedback)
 - [Builder.io lokal bearbeiten](development--builder-io-local-editing)
 - [Studio-Form-Migrationsinventur](development--studio-form-migrationsinventur)

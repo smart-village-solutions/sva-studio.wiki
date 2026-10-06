@@ -108,6 +108,7 @@ Architecture Decision Records dokumentieren **wichtige technische Entscheidungen
 | 064 | [Serverseitige Keycloak-Realm-Baseline](adr--adr-064-serverseitige-keycloak-realm-baseline)                                                                                   | ✅      | 2026-09-15         | IAM / Keycloak / Provisioning     |
 | 065 | [Mainserver-Projektionsabgleich über Scope-Grenzen](adr--adr-065-mainserver-projektionsabgleich-ueber-scope-grenzen)                                                          | ✅      | 2026-10-02         | Content / IAM / Projektion        |
 | 066 | [Versionierte Studio-Releases und Prod-basierte Hotfix-Linie](adr--adr-066-versionierte-studio-releases-und-hotfix-linie)                                                     | ✅      | 2026-10-05         | Release / Deployment / Changelog  |
+| 067 | [Persönlicher Plattform- und Tenant-Zugang im Studio-MCP](adr--adr-067-persoenlicher-plattform-und-tenant-zugang-im-studio-mcp)                                               | 📋     | 2026-10-06         | MCP / IAM / Security              |
 
 ### Kanonischer Ablageort
 

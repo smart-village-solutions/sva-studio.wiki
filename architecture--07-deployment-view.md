@@ -143,6 +143,8 @@ und Vorführungszwecke. Unterschiede zum Referenzprofil:
 
 - **Rolling Updates:** `start-first` für Updates, `stop-first` für Rollbacks.
 
+- **Runtime-Flags je Rolloutphase:** Die One-shot-Postconditions validieren die Zielkonfiguration vor dem App-Deploy. Erst die verpflichtende Postdeploy-Verifikation vergleicht diese Flags vollständig mit der laufenden Service-Spec. Geplante Änderungen wie neue CSRF-Origins scheitern dadurch nicht am alten Container; verbleibende Abweichungen nach dem Deploy bleiben blockierend.
+
 - **Kanonischer Studio-Releasepfad:** GitHub Actions `Build` und `Promote` sind für Dev, Staging und Production der einzige mutierende Standardpfad. Derselbe Digest läuft durch `main -> Dev -> Staging -> Production`. Bei Staging-/Production-One-shots gilt `Preflight -> Backup -> Migration -> optional Bootstrap -> Postconditions -> App-Deploy -> interne und externe Verifikation`. Der lokale Operatorpfad bleibt Diagnose und Incident-Recovery. Production akzeptiert einen One-shot-Run nur mit Freigabe und einem erfolgreichen Nachweis desselben abgeschlossenen mutierenden Staging-Pfads für exakt dasselbe Digest; ein Wartungsfenster-Verweis ist nicht erforderlich.
 
 - **Finales Runtime-Artefakt als Release-Wahrheit:** Vor jedem Image-Build prueft der CI-Pfad den gebauten Node-Output `apps/sva-studio-react/.output/server/**` direkt. Intermediate-SSR-Artefakte unter `.nitro/vite/services/ssr/**` sind nur Diagnosematerial und kein Freigabenachweis.

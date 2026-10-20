@@ -55,7 +55,7 @@ mit Bezug auf die arc42-Abschnitte.
 - [ADR-048 zentraler Backup-Agent mit gehärtetem HTTPS-Trigger](adr--adr-048-zentraler-backup-agent-mit-gehaertetem-https-trigger)
 - [ADR-049 kanonischer Permission-Katalog und additiver Reconcile](adr--adr-049-kanonischer-permission-katalog-und-additiver-reconcile)
 - [ADR-050 zentraler scopegebundener UI-Zugriff](adr--adr-050-zentraler-scopegebundener-ui-zugriff)
-- [ADR-051 technische Accounts und Organisations-Mainserver-Provisioning](adr--adr-051-technische-accounts-und-organisations-mainserver-provisioning)
+- [ADR-051 technische Accounts und Organisations-Mainserver-Provisioning](adr--adr-051-technische-accounts-und-organisations-mainserver-provisioning), einschließlich der Präzisierung zur stillen lokalen Rücksicherung derselben verifizierten Version vom 20.10.2026
 - [ADR-052 Create-Policy, Read-Scope und Bestandsprincipal trennen](adr--adr-052-create-policy-read-scope-und-bestandsprincipal)
 - [ADR-055 Waste-Mainserver-Abgleichsstatus über Quellrevision](adr--adr-055-waste-mainserver-abgleichsstatus-ueber-quellrevision)
 - [ADR-057 SSF-Service-Token und Runtime-Konfigurationsgrenze](adr--adr-057-ssf-service-token-und-runtime-konfigurationsgrenze)

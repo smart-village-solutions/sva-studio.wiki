@@ -66,8 +66,11 @@ mit Bezug auf die arc42-Abschnitte.
 - [ADR-064 Serverseitige Keycloak-Realm-Baseline](adr--adr-064-serverseitige-keycloak-realm-baseline)
 - [ADR-065 Mainserver-Projektionsabgleich über Scope-Grenzen](adr--adr-065-mainserver-projektionsabgleich-ueber-scope-grenzen)
 - [ADR-066 Versionierte Studio-Releases und Prod-basierte Hotfix-Linie](adr--adr-066-versionierte-studio-releases-und-hotfix-linie)
+- [ADR-068 ClamAV als Virenscanner für Medienuploads](adr--adr-068-clamav-als-virenscanner-fuer-medienuploads) — Accepted: interner Streaming-Scan, automatische Signaturpflege und getrennte Lizenzgrenze; Aktivierung und Zielbetriebsabnahme stehen aus.
 
 ### Zuordnung zu arc42-Abschnitten
+
+- Abschnitt 05/06/07/08/10/11 (Bausteine, Scan-Ablauf, Betrieb, Lizenzgrenze, Qualität und Risiken): ADR-068
 
 - Abschnitt 04/07/09/10/11 (Release-Linien, Staging-Wechsel, Qualität und Risiko): ADR-066
 

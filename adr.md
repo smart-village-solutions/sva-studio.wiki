@@ -110,6 +110,7 @@ Architecture Decision Records dokumentieren **wichtige technische Entscheidungen
 | 066 | [Versionierte Studio-Releases und Prod-basierte Hotfix-Linie](adr--adr-066-versionierte-studio-releases-und-hotfix-linie)                                                     | ✅      | 2026-10-05         | Release / Deployment / Changelog  |
 | 067 | [Persönlicher Plattform- und Tenant-Zugang im Studio-MCP](adr--adr-067-persoenlicher-plattform-und-tenant-zugang-im-studio-mcp)                                               | 📋     | 2026-10-06         | MCP / IAM / Security              |
 | 068 | [ClamAV als Virenscanner für Medienuploads](adr--adr-068-clamav-als-virenscanner-fuer-medienuploads)                                                                          | ✅      | 2026-10-20         | Media / Security / Betrieb        |
+| 069 | [Filerobot-Bildeditor mit begrenzter Accessibility-Abweichung](adr--adr-069-filerobot-bildeditor-mit-begrenzter-accessibility-abweichung)                                     | ✅      | 2026-10-22         | Media / UI / Accessibility        |
 
 ### Kanonischer Ablageort
 

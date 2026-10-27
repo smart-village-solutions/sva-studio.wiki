@@ -396,51 +396,104 @@ Für den vollständigen Medieneditor akzeptiert [ADR-069](adr--adr-069-filerobot
 
 ### Fehlerbehandlung und Resilienz
 
+- Geschützte Studio-API-Antworten und abgefangene Dispatch-Exceptions werden abschließend mit einer identischen `X-Request-Id` korreliert. Der App-Dispatcher protokolliert genau ein operatives Fehlerergebnis mit stabiler Route-Vorlage, Phase, Status und Fehlercode; Audit-Ereignisse bleiben eigenständig.
+
+- Plugin-SDK-Fehler bewahren die Response-Request-ID als nicht-enumerable Metadaten. News-/Event-Savefehler zeigen eine lokalisierte und kopierbare Referenz, die ohne fachliche Fehlermeldung oder Payload auskommt.
+
+- `POST /api/v1/monitoring/client-errors` nimmt ausschließlich authentifizierte, CSRF-geprüfte und eng schema-validierte Browserbeobachtungen an. Der Client sendet nur eine zufällige Ereignis-ID und eine erlaubte Fehlerklasse; es gibt keine persistente Queue. Prozesslokales Rate-Limit und Deduplizierung gelten für die aktuell unterstützte Einzelreplica-Topologie.
+
+- Ein Telemetrie-ACK bestätigt nur die Annahme durch den Handler, nicht die spätere OTEL-/Loki-Zustellung. Bereits mit Request-ID korrelierte API-Fehler werden nicht nochmals als Browserfehler gemeldet.
+
 - OTEL-Init ist in Development fehlertolerant; in Production wird fehlende OTEL-Readiness fail-closed behandelt
+
 - Die Routing-Error-Boundary liefert auch bei unerwarteten Fehlern immer JSON statt HTML-Fallbackseiten
+
 - Redis-Reconnect mit Backoff und Max-Retry Logik
+
 - Auth-Flow mit klaren Redirect-Fehlerpfaden (`auth=error`, `auth=state-expired`)
+
 - Silent Session-Recovery arbeitet ohne Retry-Schleifen und fällt bei Browser-/IdP-Limits deterministisch auf aktiven Login zurück
+
 - Recovery-Pfade wie Silent-Recovery, Session-Hydration, Host-Fallbacks oder degradierte Projektionen gelten diagnostisch nicht automatisch als gesunder Zustand; ein erfolgreicher Workaround darf die zugrunde liegende Fehlerklasse nicht unsichtbar machen
+
 - Fehlende `instanceId` in bestehenden tenantgebundenen Sessions gilt explizit als Defektklasse `session_store_or_session_hydration` mit empfohlener Aktion `erneut_anmelden`, nicht als automatisch reparierbarer Zwischenzustand
+
 - Root-Route nutzt ein zentrales `errorComponent` für unbehandelte Laufzeitfehler mit Retry-Option
+
 - Runtime-Profile verwenden einen verbindlichen Diagnosepfad `pnpm env:doctor:<profil>`; manuelle `psql`-/Browser-Netzwerkdiagnose ist nur Fallback
+
 - Read-only Remote-Diagnostik trennt strikt zwischen Portainer-API als Primaerkanal und `quantum-cli` als Mutations-/Fallback-Kanal
+
 - Mutierende Studio-Kommandos laufen regulär ausschließlich über GitHub Actions `Promote`; lokale Operator-Mutationen sind Incident-Recovery und kein Legacy- oder Parallelstandard
+
 - `studio-dev`, `studio-staging` und `studio` verwenden denselben verbindlichen Deploypfad über ein einmal gebautes, verifiziertes Image-Digest
+
 - Der einzige Main-Workflow `Build` führt `verify:runtime-artifact` aus, baut genau ein App-Image für `linux/amd64` und übergibt dessen Digest an Dev; `pnpm test:release:studio` ist nur eine lokale vollständige Vorprüfung
+
 - `Promote` trennt Vertrauens- und Releasegrenze mit zwei Git-Checkouts: Fehlerklassifikation, Evidenz sowie controllerseitige Remote- und Konvergenzprüfungen stammen aus `${{ github.workflow_sha }}` unter `.promote-controller/`; Image-/Deploy-Contracts, Profile, Diffs, One-shots und Render bleiben im vollständigen `change_head`-Workspace. Der Controller samt eigener Node-Version bleibt auch bei einem fehlgeschlagenen Release-Checkout verfügbar und klassifiziert diesen fail-closed. Nur im Release-Workspace werden Abhängigkeiten installiert; eine selektive Controller-Dateikopie ist ausgeschlossen.
+
 - Der produktionsnahe Releasevertrag klassifiziert Fehler verbindlich in `config`, `image`, `migration`, `bootstrap`, `startup`, `health`, `ingress` und `dependency`; spätere Phasen dürfen frühere Resultate nicht überschreiben
+
 - Die Promote-Modi `run` arbeiten fail-closed: Ohne Environment-Freigabe, erforderliche Staging-Parität, erfolgreiches Backup und bestandene Postconditions startet kein App-Deploy
+
 - Die Promote-Modi `run` arbeiten zusätzlich fail-closed auf Basis dedizierter Swarm-Jobs: Ohne erfolgreiches Backup, erfolgreichen Exit-Code von `migrate` und `bootstrap`, Post-Migration-Assertions und Schema-Guard startet kein App-Rollout
+
 - Der gemeinsame IAM-Datenbank-Verifier läuft nach Goose, nach dem Bootstrap und vor dem App-Prozess; `health/ready` wertet denselben Vertrag mit dem App-Principal erneut aus. Der erwartete Stand wird aus dem Migrationsverzeichnis des unveränderlichen Images bestimmt, während der App-Principal nur die benötigten Spalten `version_id` und `is_applied` des Goose-Ledgers lesen darf.
+
 - Reguläre Studio-Releases arbeiten fail-closed auf dem vom Build erzeugten beziehungsweise in Staging aufgelösten `SVA_IMAGE_DIGEST`; Production akzeptiert nur einen expliziten Digest
+
 - Production-Parität erfordert für mutierende Läufe erfolgreiche mutierende Staging-Evidenz exakt desselben Digests; lokale Root-/Tenant-/OIDC-Smokes sind nur zusätzliche Recovery-Evidenz
+
 - `promote_mode=recovery` ist eine einzelne Production-Ausnahme für die initiale Readiness. Der Modus benötigt einen dokumentierten Grund, ist in Dev und Staging ungültig und lässt sämtliche nachfolgenden Gates einschließlich Staging-Parität, Backup, One-shots, Smoke sowie Digest-/Config-Prüfung blockierend.
+
 - Staging-Parität akzeptiert nur noch Evidence v2 mit kanonischer erfolgreicher Main-E2E-Evidenz für exakt `change_head`. Neue Promote-Evidenz leitet Recovery-Werte direkt aus Modus, Live-Digest und gebundener Config-Revision ab; ein separates Recovery-Contract-Objekt und Legacy-/Shadow-/Disabled-Auswertungen entfallen.
+
 - Der Live-Rollout-Render validiert vor dem intern gekapselten `quantum-cli stacks deploy`, dass `app` die Netzwerke `internal` und `public` sowie die benötigten Traefik-Labels weiterhin enthält; fehlende Einträge blockieren den Rollout fail-fast
+
 - Temp-Job-Stacks für `migrate` und `bootstrap` sind von Live-Rollouts strikt getrennt. Sie nutzen nur `<stack>_internal`, enthalten keinen `app`-Service und dürfen die Live-Spec von `studio_app` nicht mutieren
+
 - Deploy-Reports unterscheiden explizit zwischen `migration`, `bootstrap`, `health`, `verify` und `ingress_consistency`; ein Zustand `app 1/1`, aber externer `502` wird als eigener Drift-/Ingress-Fehler ausgewiesen
+
 - Vor dem kanonischen Docker-Build prüft `verify:runtime-artifact` den finalen Node-Output `apps/sva-studio-react/.output/server/index.mjs` mit Artefakt-Assertions, temporären Migrationen und Health-Probes. `Promote` bindet das veröffentlichte Image anschließend an Digest und OCI-Revision.
+
 - `env:precheck:studio` dokumentiert im lokalen Incident-Recovery-Pfad ergänzend vorhandene Image-Verify-Evidenz; sie ist kein reguläres Promote-Gate
+
 - Laufzeit-Patching im Container ist kein Normalpfad mehr. Wenn `SVA_ENABLE_RUNTIME_RECOVERY_PATCH` nicht explizit gesetzt ist, muss der Container mit dem unveränderten Build-Output start- und health-fähig sein.
+
 - IAM-Cache-Invalidierung folgt Event-first (Postgres NOTIFY) mit TTL/Recompute-Fallback
+
 - Redis-Lookup-, Snapshot-Write- und Recompute-Fehler im Autorisierungspfad enden fail-closed mit HTTP `503` und Fehlercode `database_unavailable`
+
 - Der Authorization-Cache gilt als `degraded`, wenn Redis-Latenz > `50 ms` oder die Recompute-Rate > `20/min` steigt; nach drei Redis-Fehlern wechselt der Zustand auf `failed`
+
 - DSR-Resilienz über asynchrones Export-Statusmodell (`queued|processing|completed|failed`)
+
 - Restore-Sanitization nach Backup-Restore stellt DSGVO-konforme Nachbereinigung sicher
+
 - Mainserver-Delegation arbeitet fail-closed: ohne lokalen Rollencheck, Instanzkontext, Konfiguration oder gültige Credentials wird kein Upstream-Call ausgeführt
+
 - Kategorienverwaltung arbeitet zusätzlich capability- und action-spezifisch fail-closed. Active-only-Auswahl und Management-Sicht teilen weder ihren Response-Vertrag noch ihren UI-Zustand; Create verwendet einen stabilen Idempotenzschlüssel, und Create/Update/Delete werden vom GraphQL-Transport nicht automatisch wiederholt.
+
 - Das Versenden einer News-Push-Benachrichtigung ist mit `news.pushNotification` von `news.create`, `news.update`, `content.publish` und `content.changeStatus` getrennt. UI und Server werten dieses Recht eigenständig aus; bei `pushNotification = true` erfolgt die zusätzliche Prüfung vor jedem Mainserver-Aufruf. Der unmittelbare Push-Parameter ist ausschließlich für sofort veröffentlichte News zulässig; Entwürfe und Veröffentlichungen mit einem Zeitpunkt in der Zukunft werden bereits vor dem Upstream-Aufruf abgewiesen.
+
 - Pagination gegen den Mainserver arbeitet ebenfalls fail-closed: ungültige `page`-/`pageSize`-Eingaben werden auf den kanonischen Vertrag normalisiert, und ohne belastbaren Nachweis für weitere sichtbare Einträge wird `hasNextPage` nicht optimistisch gesetzt
+
 - Technische Entflechtung ist für serverseitige Integrationspfade verbindlich: öffentliche Host-Fassaden bleiben stabil, während Transport-, Cache- und Fachlogik in getrennten internen Modulen liegen und nicht wieder in Sammeldateien zusammengeführt werden
+
 - Der IAM-Acceptance-Runner arbeitet ebenfalls fail-closed: fehlende Env, fehlende Testbenutzer, nicht bereite Dependencies oder unvollständige Laufzeitnachweise beenden den Lauf mit dokumentierten Fehlercodes
+
 - Seine sicherheitsrelevante Reihenfolge bleibt am CLI-Einstieg sichtbar: Keycloak-Preflight, kontrollierter Testdaten-Reset, Readiness, Login/JIT, Organisations-/Membership-Nachweise und UI-Smokes. Laufbezogene Schrittaufzeichnung verhindert Zustandsübernahme zwischen wiederholten Aufrufen; Characterization prüft Exitcode 1 und Secret-Redaction bei Frühfehlern.
+
 - Die öffentliche Waste-Reminder-Konfiguration bleibt fail-closed: Pflichtfelder und explizit gesetzte optionale Felder werden feldweise typisiert validiert, unbekannte oder Secret-förmige Nested-Felder nicht in das normalisierte Objekt übernommen und das Signing-Secret nur über den bestehenden, an eine gültige Konfiguration gebundenen Reader freigegeben.
+
 - Öffentliche Waste-Reminder-Actions bleiben ebenfalls fail-closed: konfigurierte Statusseiten werden ohne Tokenzugriff gerendert, DOI-Aktivierung und Abmeldung laufen über getrennte interne Orchestrierungen und eine Abmeldung erreicht die Mutation erst nach Read, Subscription-Lookup und Signaturprüfung. Tokenformat, Signing-Secret, Redirects und sichtbare Texte bleiben dabei im bestehenden Vertrag.
+
 - Der Gruppen-CRUD arbeitet fail-closed: unbekannte `roleIds`, instanzfremde Gruppen oder fehlerhafte CSRF-/Idempotency-Header erzeugen stabile `invalid_request`-, `forbidden`- oder `csrf_validation_failed`-Antworten
+
 - Die Rechtstext-Verwaltung arbeitet fail-closed: ungültige Statuswechsel, fehlendes `publishedAt` bei `valid` oder nicht reloadbare Neuanlagen liefern stabile `invalid_request`- bzw. `database_unavailable`-Antworten
+
 - Die Inhaltsverwaltung arbeitet fail-closed: ungültiges JSON, fehlendes `publishedAt` bei `published`, nicht erlaubte Rollen oder nicht auflösbare Inhalte liefern stabile `invalid_request`-, `forbidden`- bzw. `not_found`-Antworten
+
 - Geo-Hierarchie-Konflikte werden deterministisch diagnostiziert: `hierarchy_restriction` für wirksame Restriktionen, `instance_scope_mismatch` für Instanzverletzungen und `permission_missing` für fehlende Kandidaten
 
 ### Review-Governance fuer Studio-Foundations

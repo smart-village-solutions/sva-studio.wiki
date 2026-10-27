@@ -730,6 +730,19 @@ Fehlerpfad:
 - Fehlt eine gültige eingehende Request-ID, wird eine lokale ID erzeugt. Eine Trace-ID darf weiterhin fehlen.
 - Schlägt der Logger selbst fehl, schreibt die Routing-Schicht einen sanitisierten Minimal-Eintrag auf `stderr`.
 
+### Szenario 3c: Studio-API-Fehler bis zur Browserreferenz
+
+1. Der App-Dispatcher führt einen geschützten API-Request aus. Auch eine frühe Fehler-Response wird durch den finalen API-Pfad geführt; eine abgefangene Dispatch-Exception wird als generische JSON-500-Response abgebildet.
+2. Die finale Response erhält eine `X-Request-Id`. Bei einem Fehler schreibt der Server genau ein strukturiertes `studio.request.failed`-Ereignis mit derselben ID, sicherer Route-Vorlage, Status, Fehlercode und Prüfphase.
+3. Der Plugin-SDK-Client übernimmt den Response-Header als nicht-enumerable Fehler-Metadatum. News und Events zeigen die Referenz in ihrem Save-Fehlerzustand und bieten die lokalisierte Kopieraktion an.
+4. Für einen Browserfehler ohne bereits korrelierte API-Response kann der Client höchstens zehn flüchtige Meldungen senden. Der Monitoring-Handler bindet sie an die authentifizierte Session, validiert CSRF und Payload, begrenzt Rate und Duplikate und meldet Annahme oder Verwerfen.
+
+Fehlerpfad:
+
+- Ein bereits durch Request-ID korrelierter API-Fehler löst keine zweite Clientmeldung aus.
+- Offline-, Auth- oder Telemetriefehler bleiben vom Fachrequest unabhängig; es gibt keine persistente Browserqueue. Ein Annahme-ACK bestätigt keine Loki-Zustellung.
+- Es werden weder freie Fehlermeldungen noch Stack, Pfad oder Nutzdaten an den Browsermelde-Endpunkt gesendet.
+
 ### Szenario 3b: Prod-naher Studio-Deploy mit Drift-Gates
 
 1. GitHub Actions `Promote` bindet Zielumgebung, Image-Digest und `change_head` aneinander und ersetzt die deklarierte Git-Basis für Risikoprüfungen durch die OCI-Revision des tatsächlich live konfigurierten App-Images.

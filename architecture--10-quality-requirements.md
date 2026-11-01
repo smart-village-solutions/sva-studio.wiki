@@ -549,3 +549,7 @@ Tag-Normalisierung, Patch-Semantik, serverseitige Suche und Cursor-Bindung werde
 ## Datenintegrität bei Gutscheinen
 
 Ein Gutschein-Save muss sämtliche schreibbaren POI- und Geschwisterfelder erhalten oder vor dem Write ablehnen. Lokale Tests prüfen Schema, Roundtrip, UUID-Zuordnung, Kontext-/Rechteprüfung, Bestätigung, Sichtbarkeit, Nutzungsgrenzfälle und Response-Verlust mit Reload. Ein Provider-Write wird nicht automatisch wiederholt. Die isolierte Mainserver-/App-Abnahme bleibt ein eigener Nachweis; siehe [Gutscheinreferenz](reference--vouchers).
+
+## Baustellenplugin
+
+Baustellen müssen nach einer verlorenen Antwort oder einem lokalen Teilfehler ohne erneuten Provider-Write wieder aufgenommen werden. Lokale Schema-, Roundtrip-, Rechte- und Formulartests belegen diesen Vertrag. Das verbleibende Konkurrenzfenster zu externen Mainserver-Schreibern und die separate Ziel-App-Abnahme werden ausdrücklich ausgewiesen. Siehe [Baustellenreferenz](reference--construction-sites).

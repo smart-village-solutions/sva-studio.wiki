@@ -1625,3 +1625,7 @@ Der vorhandene Repository-Upsert ruft `upsert_waste_tour(...)` auf. Die DB-Funkt
 Der Main-Server verwendet für bestehende Registrierung und Adressänderung
 `send-verify-email`; Einladung, Passwort-Reset und Absender bleiben in ihren
 bisherigen Abläufen. Live-Mail-/Linktests sind ein getrennt freizugebender Rolloutschritt.
+
+## Baustellenplugin
+
+Ein Baustellen-Update durchläuft Principal-/Objektprüfung, frischen Vollsnapshot, Fingerprint-Prüfung, Host-Lock, einmalige Mainserver-Mutation und unabhängigen Readback. Bei Antwortverlust prüft Recovery ausschließlich denselben gespeicherten Vorgang und führt lokale Folgeschritte nach. Siehe [Baustellenreferenz](reference--construction-sites).

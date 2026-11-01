@@ -1420,3 +1420,7 @@ Ergebnisse; während des Rollout-Abgleichs sind parallele direkte Realm-Edits au
 ## SSF legal text and recording authority
 
 `legalTexts` is optional editorial content in the v2 runtime configuration. Separate groups preserve the distinction between consent for processing and release of a recording section, including distinct guest and staff wording. Editing these texts cannot change storage mode, retention, or recording authorization. Missing translations remain explicit; draft identifiers and unresolved contacts are preserved. Existing tenant permissions and HTML sanitization apply. SSF must implement the actual interaction and evidence separately; a text revision is not a consent record. Before downgrading to an older strict content schema, restore the previous JSON without the new block.
+
+## Baustellenplugin
+
+Für Baustellen bleiben unbekannte Payload- und Relationsmetadaten erhalten; nicht wiederherstellbare Daten blockieren den Write. Ausdrücklich akzeptiert ist allein der Entfall nicht mehr gelesener deaktivierter Kategoriezuordnungen. Sichtbarkeit verwendet Host-Lifecycle-Rechte; Dateiverknüpfungen verwenden die vorhandene Medienverwaltung. Der ausschließlich auf Baustellen gefilterte Kategorie-Lookup wird mit `construction-sites.read` oder `construction-sites.create` autorisiert und verwendet bei expliziter Auswahl den bestehenden Principal-Resolver; ungefilterte Abfragen und Kategorienverwaltung behalten ihre eigenen Rechte. Siehe [Baustellenreferenz](reference--construction-sites).

@@ -1257,3 +1257,7 @@ selbst; es entstehen weder Mailworker noch zusätzliche Versandabläufe.
 ## SSF localized legal content
 
 The existing `@sva/plugin-ssf` v2 runtime-content editor and JSON repository own optional localized consent, release, and recording-status texts. System templates and tenant overrides reuse the current administration routes, transaction boundaries, sanitizer, and canonical content revision. Legal source languages are independent of offered guest languages. No new table, service, or recording-control component is introduced. See the [content-editor documentation](development--ssf-v2-inhaltsverwaltung-ui#separate-consent-and-recording-release-texts).
+
+## Baustellenplugin
+
+`@sva/plugin-construction-sites` liefert Fachschema, Liste und Editor. Browser und Studio-Mainserver-Adapter validieren an ihren jeweiligen Eingangsgrenzen; gemeinsame Vertragsfixtures prüfen die Kompatibilität. Der Server benötigt kein optionales Fachplugin zur Laufzeit. Der Host registriert Zuständigkeit, Routing, Rechte und die bestehende Inhaltsprojektion. Siehe [Baustellenreferenz](reference--construction-sites).

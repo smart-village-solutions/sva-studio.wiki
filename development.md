@@ -42,6 +42,8 @@ Neue implementierungsnahe Dokumentation wird hier abgelegt. Betriebsanleitungen 
 
 ## Studio-UI und Interaktionsverträge
 
+- [Briefing zur Vervollständigung des Figma-Designsystems](development--designsystem-figma-briefing)
+- [Entwicklungsbriefing: Statushinweise im Abfallkalender (L19)](development--abfallkalender-status-entwicklungsbriefing)
 - [SSF-V2-Inhaltsverwaltung: UI-Entwurf](development--ssf-v2-inhaltsverwaltung-ui)
 - [Action Feedback](development--action-feedback)
 - [Builder.io lokal bearbeiten](development--builder-io-local-editing)

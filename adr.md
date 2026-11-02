@@ -113,6 +113,7 @@ Architecture Decision Records dokumentieren **wichtige technische Entscheidungen
 | 069 | [Filerobot-Bildeditor mit begrenzter Accessibility-Abweichung](adr--adr-069-filerobot-bildeditor-mit-begrenzter-accessibility-abweichung)                                     | ✅      | 2026-10-22         | Media / UI / Accessibility        |
 
 \| 070 | [Technischen Übersetzungsdienst an bestehender Main-Server-Verbindung autorisieren](adr--adr-070-mainserver-uebersetzungsdienst-an-bestehender-verbindung) | ✅ | 2026-10-27 | Integration / Auth / Übersetzung |
+\| 071 | [Studio ownership of recording policy and tenant authentication](adr--adr-071-recording-policy-and-tenant-authentication) | ✅ | 2026-11-02 | SSF / IAM / Authentication |
 
 ### Kanonischer Ablageort
 

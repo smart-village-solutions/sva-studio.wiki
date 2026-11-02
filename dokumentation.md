@@ -35,6 +35,13 @@ Der fachlich freigegebene Integrationsentwurf für SSF ist im [Studio–SSF-Vert
 
 Das [SSF-Login-Mandantenverzeichnis V1](api--ssf-admin-login-mandanten-v1) liefert aktive Mandanten mit ID, Bezeichnung, Realm und Tenant-Studio-URL für den SSF-eigenen Login.
 
+The [SSF recording directory V2](api--ssf-recording-directory-v2) supplies
+live eligible recording permission holders and reviewer competence languages.
+Its [schema (Quellartefakt)](https://github.com/smart-village-solutions/sva-studio/blob/main/docs/api/ssf-recording-directory-v2.schema.json "Quellartefakt im Repository") and
+[synthetic example (Quellartefakt)](https://github.com/smart-village-solutions/sva-studio/blob/main/docs/api/ssf-recording-directory-v2.example.json "Quellartefakt im Repository") complement
+the recording policy in runtime configuration. Ownership and authentication
+boundaries are recorded in [ADR-071](adr--adr-071-recording-policy-and-tenant-authentication).
+
 Das SSF-V2-Zielbild beschreibt zwei neue Endpunkte:
 [Installationsinhalte vor der Mandantenauswahl (Quellartefakt)](https://github.com/smart-village-solutions/sva-studio/blob/main/docs/api/ssf-installation-content-v2.schema.json "Quellartefakt im Repository")
 mit [Beispiel (Quellartefakt)](https://github.com/smart-village-solutions/sva-studio/blob/main/docs/api/ssf-installation-content-v2.example.json "Quellartefakt im Repository") und

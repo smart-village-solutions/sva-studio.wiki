@@ -267,6 +267,10 @@ der Funktionsbestand erhalten ist und Produktentscheidungen explizit benannt
 sind. Design-Review, Umsetzung im Code und manuelle
 Produkt-/Accessibility-Abnahme bleiben unterscheidbare Schritte.
 
+## Ergänzung: gemeinsame Tabler-Icon-Auswahl
+
+Für den Anwendungsarbeitsplatz wurde die [IconPicker-Komponente](https://www.figma.com/design/TpqaB3bLGPK73ypkj7oE8G/Designsystem-SVA-Studio?node-id=262-5037) ergänzt. Neun Zustände: Empty, Selected, Hover, Focus, Disabled, Readonly, Error, Open und NoResults. Vorhandene Komponenten und semantische Light-/Dark-Variablen bleiben führend; Icons werden über Instance Swap ersetzt. Suchfläche, Vorschau und Tastaturvertrag sind dokumentiert. Die [Light-Prüfansicht](https://www.figma.com/design/TpqaB3bLGPK73ypkj7oE8G/Designsystem-SVA-Studio?node-id=262-5237) und [Dark-Prüfansicht](https://www.figma.com/design/TpqaB3bLGPK73ypkj7oE8G/Designsystem-SVA-Studio?node-id=262-5462) verwenden editierbare Instanzen. Code-Gegenstück: `IconPicker` in `@sva/studio-ui-react`.
+
 ## Arbeitsgrundlagen
 
 - [Migrationsstand, Funktionsbestand und führende Lückenliste (Quellartefakt)](https://github.com/smart-village-solutions/sva-studio/blob/main/openspec/changes/align-studio-ui-design-system/design.md "Quellartefakt im Repository")

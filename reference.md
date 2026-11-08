@@ -30,6 +30,7 @@ How-to-Anleitungen gehören nach [Entwicklung](development), ausführbare Runboo
 - [Inhaber von Inhalten übertragen](reference--content-ownership-transfer)
 - [Gutscheine im Studio](reference--vouchers)
 - [Baustellen im Studio](reference--construction-sites)
+- [Stellenanzeigen im Studio](reference--jobs)
 - [Featured Projects](reference--featured-projects)
 - [IAM-Authorization-API-Vertrag](reference--iam-authorization-api-contract)
 - [IAM-Authorization-Reason-Codes](reference--iam-authorization-reason-codes)

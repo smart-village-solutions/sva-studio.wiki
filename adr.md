@@ -414,6 +414,8 @@ Hast du Fragen zu ADRs?
 
 ***
 
+Die bestehenden Entscheidungen [ADR-023](adr--adr-023-session-lifecycle-forced-reauth-und-silent-sso) und [ADR-067](adr--adr-067-persoenlicher-plattform-und-tenant-zugang-im-studio-mcp) präzisieren seit dem 8. November 2026 die aktuelle Kontoprüfung persönlicher Bearer-Zugriffe. Browser-/DSR- und lokale MCP-Tokenverträge bleiben erhalten; es wurde keine neue ADR eingeführt.
+
 ## Verwandte Ressourcen
 
 - [ADR GitHub Repository](https://adr.github.io/)

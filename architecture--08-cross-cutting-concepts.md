@@ -465,6 +465,8 @@ Für den vollständigen Medieneditor akzeptiert [ADR-069](adr--adr-069-filerobot
 
 - Temp-Job-Stacks für `migrate` und `bootstrap` sind von Live-Rollouts strikt getrennt. Sie nutzen nur `<stack>_internal`, enthalten keinen `app`-Service und dürfen die Live-Spec von `studio_app` nicht mutieren
 
+- Der ebenfalls isolierte `candidate` verzichtet wegen der Nicht-Administrator-Richtlinie des SVA-Portainer-Endpoints mit ausdrücklich akzeptiertem Restrisiko auf `no-new-privileges` und `cap_drop: ALL`. Schreibgeschütztes Dateisystem, ausschließlich internes Netz, keine veröffentlichten Ports oder Host-Volumes und einmalige Ausführung bleiben bestehen. Die Ausnahme betrifft keine anderen Dienste; Diagnose, verbleibende Risiken und Wiederherstellungsbedingung stehen im [Swarm-Betriebsrunbook](operations--swarm-deployment-runbook#akzeptierte-portainer-einschränkung-für-den-candidate).
+
 - Deploy-Reports unterscheiden explizit zwischen `migration`, `bootstrap`, `health`, `verify` und `ingress_consistency`; ein Zustand `app 1/1`, aber externer `502` wird als eigener Drift-/Ingress-Fehler ausgewiesen
 
 - Vor dem kanonischen Docker-Build prüft `verify:runtime-artifact` den finalen Node-Output `apps/sva-studio-react/.output/server/index.mjs` mit Artefakt-Assertions, temporären Migrationen und Health-Probes. `Promote` bindet das veröffentlichte Image anschließend an Digest und OCI-Revision.

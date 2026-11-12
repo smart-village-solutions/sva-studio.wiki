@@ -44,7 +44,7 @@ Neue implementierungsnahe Dokumentation wird hier abgelegt. Betriebsanleitungen 
 
 - [Briefing zur Vervollständigung des Figma-Designsystems](development--designsystem-figma-briefing)
 - [Entwicklungsbriefing: Statushinweise im Abfallkalender (L19)](development--abfallkalender-status-entwicklungsbriefing)
-- [SSF-V2-Inhaltsverwaltung: UI-Entwurf](development--ssf-v2-inhaltsverwaltung-ui)
+- [SSF-Administration: Navigation, Seiten und Speicherung](development--ssf-v2-inhaltsverwaltung-ui)
 - [Action Feedback](development--action-feedback)
 - [Builder.io lokal bearbeiten](development--builder-io-local-editing)
 - [Studio-Form-Migrationsinventur](development--studio-form-migrationsinventur)

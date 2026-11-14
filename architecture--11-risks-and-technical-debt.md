@@ -637,7 +637,7 @@ Referenzen:
 
 - Restrisiko: Die MapLibre-Runtime-Loader bleiben dreifach bundlelokal. Maßnahme: bewusst beibehalten, solange eine Konsolidierung die Map-Dependency in `studio-ui-react` ziehen würde; die eigentliche Lifecycle-Logik ist bereits gemeinsam.
 - Restrisiko: Der Media-Reference-Controller abstrahiert keine fachliche Navigation. Maßnahme: Navigation bleibt als expliziter Consumer-Callback und wird besonders für bereits angelegte News- und Project-Inhalte getestet.
-- Risiko: Ein breiter SDK-Import könnte eine zyklische Ownership erzeugen. Maßnahme: `workspace:*` nur für den Subpath `@sva/plugin-sdk/content-media`; ESLint verbietet Root- und Fremd-Subpath-Imports in `studio-ui-react`.
+- Risiko: Ein breiter SDK-Import könnte eine zyklische Ownership erzeugen. Maßnahme: `workspace:*` ausschließlich für die browserfähigen Subpaths `@sva/plugin-sdk/content-media` und `@sva/plugin-sdk/temporal`; ESLint verbietet Root- und alle übrigen SDK-Subpath-Imports in `studio-ui-react`.
 
 #### Abgebaut: monolithischer Events-Inhaltseditor
 

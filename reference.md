@@ -27,6 +27,7 @@ How-to-Anleitungen gehören nach [Entwicklung](development), ausführbare Runboo
 
 - [Komponenten-Mapping für die Account-UI](reference--account-ui-komponenten-mapping)
 - [Content-Management-Core-Vertrag](reference--content-management-core-contract)
+- [Static JSONs im SVA Mainserver und in der App](reference--static-jsons-mainserver-app)
 - [Inhaber von Inhalten übertragen](reference--content-ownership-transfer)
 - [Gutscheine im Studio](reference--vouchers)
 - [Baustellen im Studio](reference--construction-sites)

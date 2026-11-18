@@ -117,6 +117,8 @@ Für den vollständigen Medieneditor akzeptiert [ADR-069](adr--adr-069-filerobot
 ### Medienmanagement
 
 - Medienzugriffe bleiben mandantengetrennt und hostgeführt.
+- Der Bildfokus ist normalisiertes redaktionelles Metadatum, kein Auftrag zur Pixelverarbeitung. Der bestehende Mainserver-Vertrag übergibt ihn in `MediaContent.payload.focusPoint`; Beispiele im Studio verpflichten Zielanwendungen nicht zu einem Zuschnitt.
+- Die automatische Aufnahme benötigt einen expliziten POST nach bewusstem Öffnen und `media.read` plus `media.create`. Nur die aktive eigene S3-Schnittstelle ist als öffentlich auslieferbare Quelle freigegeben. Quellenidentität, begrenzte private Eingangsbytes, einmaliger Insert und der vorhandene Upload-Worker sichern den Abschluss; GET/Prefetch bleiben lesend.
 - Jeder Tenant besitzt genau einen extern isolierten öffentlichen Medien-Bucket. Innerhalb dieses Buckets sind beliebige Bestandspräfixe zulässig; generierte Varianten bleiben von manueller Registrierung ausgeschlossen. Für den gemeinsamen privaten Scan-Bucket gelten dagegen exakte Instanzpräfixe unter `.quarantine/` und `.protected/`. Diese internen Keys sind unabhängig vom Scan-Schalter vom normalen Bucket-Import ausgeschlossen; private Ausgaben erlauben ausschließlich geschützte Auslieferung.
 - Upload-Varianten liegen unter claim-isolierten Präfixen. Übernimmt ein neuer Verarbeitungs-Claim eine abgelaufene Session, bereinigt er das vollständige Präfix des ersetzten Claims vor dem Retry; damit benötigt dieser Recovery-Pfad weder Bucket-übergreifende Suche noch einen zusätzlichen Worker.
 - Plugins erhalten ausschließlich rollenbasierte Referenzverträge, keine MinIO-/S3-Artefakte.

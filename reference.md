@@ -43,7 +43,7 @@ How-to-Anleitungen gehören nach [Entwicklung](development), ausführbare Runboo
 - [Waste-Datenaustausch](reference--waste-data-exchange)
 - [Medienverwaltung](reference--media-management)
 - [UI-Zugriff und Server-Enforcement](reference--ui-access-server-enforcement)
-- [Waste-Abholorte global sortieren und auswählen](reference--waste-management-abholorte-sortieren)
+- [Waste-Abholpunkte global sortieren und auswählen](reference--waste-management-abholorte-sortieren)
 - [Gültigkeitszeiträume von Waste-Touren](reference--waste-management-tour-gueltigkeit)
 
 Das ergänzende Authorization-OpenAPI-Schema liegt unter [`docs/api/iam-authorization-openapi-3.0.yaml` (Quellartefakt)](https://github.com/smart-village-solutions/sva-studio/blob/main/docs/api/iam-authorization-openapi-3.0.yaml "Quellartefakt im Repository"). Alle finalen Zielpfade und Konsolidierungsentscheidungen sind im [Migrationsnachweis](governance--dokumentationsmigration) festgehalten.

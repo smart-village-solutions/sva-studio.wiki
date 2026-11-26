@@ -153,6 +153,8 @@ und Vorführungszwecke. Unterschiede zum Referenzprofil:
 
 - **Kanonischer Studio-Releasepfad:** GitHub Actions `Build` und `Promote` sind für Dev, Staging und Production der einzige mutierende Standardpfad. Derselbe Digest läuft durch `main -> Dev -> Staging -> Production`. Bei Staging-/Production-One-shots gilt `Preflight -> Backup -> Migration -> optional Bootstrap -> Postconditions -> App-Deploy -> interne und externe Verifikation`. Der lokale Operatorpfad bleibt Diagnose und Incident-Recovery. Production akzeptiert einen One-shot-Run nur mit Freigabe und einem erfolgreichen Nachweis desselben abgeschlossenen mutierenden Staging-Pfads für exakt dasselbe Digest; ein Wartungsfenster-Verweis ist nicht erforderlich.
 
+- **Speicherbudget der Studio-App:** Die Studio-App hat in Dev, Staging und Production ein Containerlimit von 2 GiB und ein V8-Old-Space-Limit von 1.536 MiB. Den verbleibenden Speicher teilen sich die übrigen Heap-Bereiche und der sonstige Speicherverbrauch des Containers.
+
 - **Finales Runtime-Artefakt als Release-Wahrheit:** Vor jedem Image-Build prueft der CI-Pfad den gebauten Node-Output `apps/sva-studio-react/.output/server/**` direkt. Intermediate-SSR-Artefakte unter `.nitro/vite/services/ssr/**` sind nur Diagnosematerial und kein Freigabenachweis.
 
 - **Build-Gate:** Der einzige Main-Workflow `Build` führt `verify:runtime-artifact` aus, baut genau ein App-Image für `linux/amd64` und übergibt dessen Digest unmittelbar an Dev. `pnpm test:release:studio` bleibt lediglich eine lokale vollständige Vorprüfung und ist kein zusätzlicher Rolloutpfad.

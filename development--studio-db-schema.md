@@ -99,9 +99,11 @@ Der bestehende Draft erhält `machine_standard_values_by_locale` als JSONB-Objek
 
 ### Interne App-Katalogbasis — Migration 0107
 
+Migration `0126_app_translation_source_revisions.sql` ersetzt ausschließlich die Manifest-Eindeutigkeit durch `(contract_id, manifest_version, digest)`. Bestehende UUIDs, Zeilen, Fremdschlüssel, RLS-Regeln und Unveränderlichkeitstrigger bleiben erhalten. Die Formatversion bleibt der technische App-Vertrag, die vorhandene Manifest-UUID bezeichnet den jeweiligen Quellenstand. Nach Nutzung mehrerer Quellenstände desselben Formats blockiert ein Schema-Down mit `app_translation_source_revisions_in_use`, statt Revisionen oder versiegelte Textstände zu löschen. Der Soll-Snapshot wurde dafür gezielt fortgeschrieben; die Schemaänderung wird an einer isolierten Datenbank mit den regulären Migrationen geprüft.
+
 Die additive Migration `0107_app_translation_catalog_basis.sql` ergänzt ausschließlich drei Tabellen im Schema `iam`:
 
-- `app_translation_manifests`: unveränderliche Manifeste, Unique Vertrag/Version und Digest.
+- `app_translation_manifests`: unveränderliche Textdefinitionen; seit Migration 0126 ist Vertrag/Formatversion/Inhaltsdigest eindeutig. Die bestehende UUID bezeichnet den jeweiligen Quellenstand.
 - `app_translation_catalog_drafts`: genau ein Draft je globalem Vertrag beziehungsweise Instanz/Organisation/Vertrag. Sprachmenge und sprachbezogene Werte/Override-Metadaten liegen gemeinsam als JSONB vor; bedingte Draftrevision und Zeilensperre sichern konkurrierende Änderungen.
 - `app_translation_catalog_releases`: vollständige unveränderliche lokale Sätze mit einer gemeinsamen Satzrevision, gepinnter Manifest-/Basis-/Draftidentität, Sprachsnapshot-Nutzlasten und Prüfsummen. Zustand ausschließlich `sealed`, noch keine Remote-Aktivierung oder Veröffentlichung.
 

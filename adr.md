@@ -114,6 +114,7 @@ Architecture Decision Records dokumentieren **wichtige technische Entscheidungen
 
 \| 070 | [Technischen Übersetzungsdienst an bestehender Main-Server-Verbindung autorisieren](adr--adr-070-mainserver-uebersetzungsdienst-an-bestehender-verbindung) | ✅ | 2026-10-27 | Integration / Auth / Übersetzung |
 \| 071 | [Studio ownership of recording policy and tenant authentication](adr--adr-071-recording-policy-and-tenant-authentication) | ✅ | 2026-11-02 | SSF / IAM / Authentication |
+\| 072 | [Host-injizierte Lese-Actions für Mainserver-Inhaltstypen](adr--adr-072-host-injizierte-lese-actions-fuer-mainserver-inhaltstypen) | ✅ | 2026-12-03 | Content / IAM / Plugins |
 
 ### Kanonischer Ablageort
 

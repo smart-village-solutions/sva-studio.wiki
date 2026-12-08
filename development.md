@@ -42,6 +42,24 @@ Neue implementierungsnahe Dokumentation wird hier abgelegt. Betriebsanleitungen 
 
 ## Studio-UI und Interaktionsverträge
 
+### Studio-Patterns
+
+Die Patterns beschreiben wiederkehrende Aufgaben und den Ablauf über mehrere Ansichten oder Zustände hinweg. Sie dienen als Gestaltungsleitlinien für Studio und seine Plugins.
+
+| Aufgabe                                                                           | Pattern                                                                                                                                                                      |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Einen Datensatz prüfen oder bearbeiten und zur Liste zurückkehren                 | [Vom Datensatz in der Liste zur Detailseite und zurück](development--studio-uebersichts-und-detailseiten-standard#vom-datensatz-in-der-liste-zur-detailseite-und-zurück)     |
+| Eine Bearbeitung abschließen oder den gespeicherten Stand wiederherstellen        | [Änderungen speichern oder verwerfen](development--studio-uebersichts-und-detailseiten-standard#änderungen-speichern-oder-verwerfen)                                         |
+| Einen Inhalt prüfen und für die Ausgabe bereitstellen                             | [Vorschauen, freigeben und veröffentlichen](development--studio-uebersichts-und-detailseiten-standard#vorschauen-freigeben-und-veröffentlichen)                              |
+| Eine Liste eingrenzen und durch die Ergebnisse blättern                           | [Filtern und suchen](development--studio-list-page-standard#filter-und-suche) · [Blättern](development--studio-list-page-standard#pagination)                                |
+| Mehrere Datensätze auswählen und gemeinsam bearbeiten                             | [Mehrere Datensätze bearbeiten](development--studio-list-page-standard#mehrere-datensätze-bearbeiten)                                                                        |
+| Einen gestarteten Vorgang später wiederfinden und mit dem Ergebnis weiterarbeiten | [Einen Vorgang verfolgen und wieder aufnehmen](development--action-feedback#einen-vorgang-verfolgen-und-wieder-aufnehmen)                                                    |
+| Auf Ergebnisse warten oder nach einem Fehler weiterarbeiten                       | [Laden, leere Trefferlisten und Fehler](development--studio-list-page-standard#laden-leere-trefferlisten-und-fehler) · [Speicherfeedback](development--studio-save-feedback) |
+
+Ein Beispiel für einen aufgabenbezogenen Pattern-Katalog sind die [Carbon Design System Patterns](https://www.carbondesignsystem.com/building-blocks/core/patterns/overview).
+
+### Standards und weitere Referenzen
+
 - [Briefing zur Vervollständigung des Figma-Designsystems](development--designsystem-figma-briefing)
 - [Entwicklungsbriefing: Statushinweise im Abfallkalender (L19)](development--abfallkalender-status-entwicklungsbriefing)
 - [SSF-Administration: Navigation, Seiten und Speicherung](development--ssf-v2-inhaltsverwaltung-ui)

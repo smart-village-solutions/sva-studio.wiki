@@ -269,9 +269,11 @@ Verantwortlich für:
 - Benutzerverwaltung
 - Rollenverwaltung
 - Inhaltsliste
+- Gruppenverwaltung
+- Instanzverwaltung
+- Rechtstextverwaltung
+- Modulübersicht der Instanz
 
 ## Noch offene Migrationen
 
-- Gruppenverwaltung
-- Instanzverwaltung
 - weitere Verwaltungslisten im Studio
